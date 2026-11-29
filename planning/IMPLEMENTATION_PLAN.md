@@ -30,7 +30,7 @@ The V2-M2, V2-M3 and V2-M4 alignments are suggestions only. They follow the exis
 | SDK release not available when needed | KOS-STUDIO-002 blocked | Decide OD-04; plan around a released SDK version |
 | Overlap with Community Studio rows | Duplicated credit or confusion | Resolve OD-07 before registering any weight |
 | Scope growth into a runtime or simulator | Boundary violation | Keep the exclusions in [ARCHITECTURE.md](../ARCHITECTURE.md) and review against them |
-| Visibility undecided | Wrong content in a public repository | Decide OD-01 before any non-planning content |
+| Repository is PUBLIC (OD-01) | Sensitive or unreviewed content becomes world-readable | Review every change for public release (no secrets, no private Enterprise material, no unapproved claims) before merge; follow SECURITY.md |
 
 ## Not in this plan
 

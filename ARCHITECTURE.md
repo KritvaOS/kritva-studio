@@ -95,4 +95,4 @@ Studio's own SemVer is independent of upstream contract versions. Each project r
 
 ## Not decided here
 
-Repository visibility, the front-end beyond the CLI, any plugin mechanism, telemetry and privacy rules, release and distribution, and the program milestones for tasks 002 to 004. See [planning/OPEN_DECISIONS.md](planning/OPEN_DECISIONS.md).
+The front-end beyond the CLI, any plugin mechanism, telemetry and privacy rules, release and distribution, and the program milestones for tasks 002 to 004. See [planning/OPEN_DECISIONS.md](planning/OPEN_DECISIONS.md).
