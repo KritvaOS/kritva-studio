@@ -11,7 +11,7 @@
 | GitHub Setting | Not observed from this repository's records |
 | Lifecycle Status | PLANNING |
 | Repository Owner | Project owner |
-| Architecture | Not yet defined; it is the deliverable of [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md) |
+| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) (PROPOSED for [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md); not approved) |
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) (local mapping; none allocated or closed) |
 | Tasks | [planning/TASKS.md](planning/TASKS.md) (four proposed tasks, none approved or started) |
 | Acceptance Criteria | [planning/tasks/](planning/tasks/KOS-STUDIO-001/ACCEPTANCE_CRITERIA.md) (PROPOSED, one file per task) |
@@ -32,20 +32,21 @@ Placement history: kritva-program D-144 placed Studio inside `kritvaos-community
 
 ## Documents to Read First
 
-[AGENTS.md](AGENTS.md) for agent and contributor rules, [planning/TASKS.md](planning/TASKS.md) for the task register, and [planning/README.md](planning/README.md) for how planning records are organised.
+[AGENTS.md](AGENTS.md) for agent and contributor rules, [planning/TASKS.md](planning/TASKS.md) for the task register, [planning/README.md](planning/README.md) for how planning records are organised, and the KOS-STUDIO-001 proposal: [ARCHITECTURE.md](ARCHITECTURE.md), [REQUIREMENTS.md](REQUIREMENTS.md), [planning/OPEN_DECISIONS.md](planning/OPEN_DECISIONS.md) and [planning/IMPLEMENTATION_PLAN.md](planning/IMPLEMENTATION_PLAN.md). All of it is proposed and unapproved.
 
 ## Repository Structure and File Responsibilities
 
 | Path | Responsibility |
 |---|---|
-| `planning/` | Task register, milestone mapping and one folder per task with its definition and acceptance criteria |
+| `ARCHITECTURE.md`, `REQUIREMENTS.md` | Proposed Studio architecture and requirements (KOS-STUDIO-001; not approved) |
+| `planning/` | Task register, milestone mapping, dependency register, open decisions, implementation plan, and one folder per task with its definition and acceptance criteria |
 | `scripts/` | Planning check, README check and commit-message check |
 | `tests/` | Tests for those scripts |
 | `.github/` | Code owners, pull request template and workflows |
 
 ## Architecture
 
-Not yet defined. Studio scope, architecture and system boundaries are the objective of KOS-STUDIO-001. Until it is reviewed and approved by the owner, nothing here is an architecture decision.
+A proposed architecture is in [ARCHITECTURE.md](ARCHITECTURE.md): a local developer workbench with a headless core, contract-first and SDK-mediated. It is the KOS-STUDIO-001 proposal. Until the owner reviews and approves it, nothing here is an architecture decision.
 
 ## Milestones and Implementation Plan
 
