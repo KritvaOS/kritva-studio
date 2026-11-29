@@ -1,6 +1,6 @@
 # Studio Initial Implementation Plan
 
-**Status:** PROPOSED. This plan is for owner review. It is not approved, does not start any task, and allocates no program milestone: the program owns milestone allocation and the dates are D-160 planning dates, not delivery commitments.
+**Status:** APPROVED DIRECTION (owner, 2026-11-29, interim D-047, not independent). Approval covers KOS-STUDIO-001 only: this plan does not start or approve KOS-STUDIO-002 to 004, each of which needs its own approval, and it allocates no program milestone. The program owns milestone allocation and the dates are D-160 planning dates, not delivery commitments.
 
 ## Approach
 
