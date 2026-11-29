@@ -62,7 +62,7 @@ Studio will consume approved, versioned contracts owned by Sense, Motion, Mind, 
 
 ## Tasks and Acceptance Criteria
 
-KOS-STUDIO-001 is APPROVED_PLAN (plan and architecture direction, owner, 2026-11-29); KOS-STUDIO-002 and KOS-STUDIO-003 are APPROVED_PLAN for Part A, the specification, only (owner, 2026-11-29); KOS-STUDIO-004 is PROPOSED. They are planning records that earn no credit and do not authorise implementation. See [planning/TASKS.md](planning/TASKS.md).
+KOS-STUDIO-001 is APPROVED_PLAN (plan and architecture direction, owner, 2026-11-29); KOS-STUDIO-002 and KOS-STUDIO-003 are APPROVED_PLAN for Part A, the specification, only (owner, 2026-11-29); KOS-STUDIO-004 is PROPOSED. They are planning records that earn no credit and do not authorise implementation. See [planning/TASKS.md](planning/TASKS.md). The proposed Part A specification of KOS-STUDIO-002 is in [docs/spec/studio-002/](docs/spec/studio-002/README.md); it is documents only and not accepted.
 
 ## Toolchain and Development Workflow
 
