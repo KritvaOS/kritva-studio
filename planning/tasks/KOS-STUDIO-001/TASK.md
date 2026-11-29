@@ -1,7 +1,7 @@
 # KOS-STUDIO-001 — Studio scope and architecture
 
-Status: PROPOSED. Planning record only: no weight, no credit, not approved, not started. It is not authorisation to implement.
-Local milestone: V2-M1-STUDIO-001 (proposed; not yet registered by the program).
+Status: APPROVED_PLAN. The owner approved the plan and architecture direction on 2026-11-29 (interim D-047, not independent). The task is not complete or accepted, is not in a program baseline and earns no credit. It is not authorisation to implement.
+Local milestone: V2-M1-STUDIO-001 (registered by the program as PROPOSED, D-167).
 Dependencies: Studio ownership location decided (done, D-166); capability contract review of the V2-M1 exit conditions.
 
 Objective: Define what Studio is and is not: product scope, system boundaries, the architecture and the open decisions, so the owner can approve an implementation plan.

@@ -1,6 +1,6 @@
 # Kritva Studio Architecture
 
-**Status:** PROPOSED for KOS-STUDIO-001. Not approved by the owner, not a program decision, and no implementation exists. Every choice below is a proposal with the alternatives it was weighed against, and open items are in [planning/OPEN_DECISIONS.md](planning/OPEN_DECISIONS.md).
+**Status:** APPROVED DIRECTION for KOS-STUDIO-001 (owner, 2026-11-29, interim D-047, not independent). The task is not complete or accepted and no implementation exists. Choices marked DECIDED were decided by the owner; every other choice stays a proposal with the alternatives it was weighed against, and open items are in [planning/OPEN_DECISIONS.md](planning/OPEN_DECISIONS.md).
 
 ## Purpose and position
 
@@ -33,18 +33,18 @@ Approved, versioned contracts owned by Sense, Motion, Mind, Skill, Control Plane
 5. **Honest evidence.** Simulation output is labelled simulation and is never physical or safety validation. Studio makes no real-time or safety guarantee.
 6. **Secrets stay out.** Studio never stores or ships Control Plane or provider credentials in this repository, and any future credential handling goes through the SDK and the owning service.
 
-## Proposed decisions
+## Decisions and proposals
 
-These are design proposals, not owner-approved decisions. Only the owner decides.
+DECIDED means the owner adopted the position (see [planning/OPEN_DECISIONS.md](planning/OPEN_DECISIONS.md)). PROPOSED and OPEN positions are not decisions. Only the owner decides.
 
 | Decision | Proposed position | Status |
 |---|---|---|
-| Core and front-end separation | Headless Studio Core | PROPOSED |
-| First interface | CLI, justified by early validation needs and CI testability | PROPOSED |
-| Implementation language | Python, to be weighed against packaging, distribution, extensibility and a future graphical front-end | PROPOSED |
-| Project configuration | Versioned plain files, inspectable and diff-friendly, never modified silently | PROPOSED |
-| Capability integration | SDK-mediated | PROPOSED |
-| Initial developer platform | Ubuntu Linux is a candidate; to be confirmed (OD-14) | OPEN |
+| Core and front-end separation | Headless Studio Core | APPROVED DIRECTION |
+| First interface | CLI, justified by early validation needs and CI testability | DECIDED (OD-02) |
+| Implementation language | Python, to match the SDK | DECIDED (OD-03) |
+| Project configuration | Versioned plain files, inspectable and diff-friendly, never modified silently; schema in this repository | DECIDED (OD-05) |
+| Capability integration | SDK-mediated; consume the SDK with a supported version range, no vendored schemas; blocked until an SDK release exists | DECIDED (OD-04) |
+| Initial developer platform | Ubuntu Linux | DECIDED (OD-14) |
 | Desktop UI | Deferred extension point, no date | PROPOSED |
 | Editor integration (for example VS Code) | Deferred extension point, no date | PROPOSED |
 

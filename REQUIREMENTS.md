@@ -1,6 +1,6 @@
 # Kritva Studio Requirements
 
-**Status:** PROPOSED for KOS-STUDIO-001. These are candidate requirements for owner review. Nothing here is approved, implemented or tested, and the program has not baselined any of it.
+**Status:** APPROVED DIRECTION for KOS-STUDIO-001 (owner, 2026-11-29, interim D-047, not independent). These are the approved requirements direction. Nothing here is implemented or tested, the task is not complete or accepted, and the program has not baselined any of it.
 
 IDs are local and not reusable. "Task" shows which proposed task would deliver the requirement.
 

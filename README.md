@@ -11,10 +11,10 @@
 | GitHub Setting | Not observed from this repository's records |
 | Lifecycle Status | PLANNING |
 | Repository Owner | Project owner |
-| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) (PROPOSED for [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md); not approved) |
+| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) (approved direction for [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md); not complete or accepted) |
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) (local mapping; none allocated or closed) |
-| Tasks | [planning/TASKS.md](planning/TASKS.md) (four proposed tasks, none approved or started) |
-| Acceptance Criteria | [planning/tasks/](planning/tasks/KOS-STUDIO-001/ACCEPTANCE_CRITERIA.md) (PROPOSED, one file per task) |
+| Tasks | [planning/TASKS.md](planning/TASKS.md) (KOS-STUDIO-001 APPROVED_PLAN, KOS-STUDIO-002 to 004 proposed; none started) |
+| Acceptance Criteria | [planning/tasks/](planning/tasks/KOS-STUDIO-001/ACCEPTANCE_CRITERIA.md) (one file per task) |
 | Status Reporting | Not onboarded; there is no `status/status.json` yet |
 | License | [LICENSE](LICENSE) (Apache-2.0) |
 
@@ -62,7 +62,7 @@ Studio will consume approved, versioned contracts owned by Sense, Motion, Mind, 
 
 ## Tasks and Acceptance Criteria
 
-KOS-STUDIO-001 to KOS-STUDIO-004 are PROPOSED. They are planning records with no weight and no credit, and they do not authorise implementation. See [planning/TASKS.md](planning/TASKS.md).
+KOS-STUDIO-001 is APPROVED_PLAN (plan and architecture direction, owner, 2026-11-29); KOS-STUDIO-002 to KOS-STUDIO-004 are PROPOSED. They are planning records that earn no credit and do not authorise implementation. See [planning/TASKS.md](planning/TASKS.md).
 
 ## Toolchain and Development Workflow
 
