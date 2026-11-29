@@ -1,7 +1,7 @@
 # KOS-STUDIO-002 — Workspace and project lifecycle
 
 Status: PROPOSED. Planning record only: no weight, no credit, not approved, not started. It is not authorisation to implement.
-Local milestone: Not allocated (the program assigns it).
+Local milestone: V2-M2-STUDIO-001 (program planning allocation, D-174; a planning target at risk because no SDK release exists, not a delivery commitment).
 Dependencies: KOS-STUDIO-001 approved.
 
 Objective: Define the Studio workspace and project model: structure, configuration, and the lifecycle from creating a project to archiving it.

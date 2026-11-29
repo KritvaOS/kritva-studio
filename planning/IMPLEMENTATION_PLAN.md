@@ -15,12 +15,12 @@ A local developer workbench, contract-first edition, as described in [ARCHITECTU
 | Phase | Task | Proposed program alignment | Delivers | Gate |
 |---|---|---|---|---|
 | 0 | KOS-STUDIO-001 | V2-M1, planning target 2026-12-31 | Architecture, requirements, dependency register, open decisions and this plan, reviewed and approved | Owner approval; matching kritva-program change if scope changes |
-| 1 | KOS-STUDIO-002 | Program allocates (V2-M2 proposed) | Project and workspace contract, lifecycle model, versioning and migration rules; then a minimal local implementation if approved | KOS-STUDIO-001 approved; OD-03, OD-04, OD-05, OD-14, OD-15, OD-16 decided; an SDK release exists |
-| 2 | KOS-STUDIO-003 | Program allocates (V2-M3 proposed) | Capability discovery and integration contract over approved contracts; dependency register kept current | KOS-STUDIO-001 approved; the contracts it lists are approved; draft contracts stay unpinned |
-| 3 | KOS-STUDIO-004 | Program allocates (V2-M4 proposed) | Developer workflows, templates, sample-project workflow and documentation | KOS-STUDIO-001 to 003 approved; OD-07 resolved |
+| 1 | KOS-STUDIO-002 | V2-M2, `V2-M2-STUDIO-001` (planning allocation, D-174; at risk, no SDK release) | Project and workspace contract, lifecycle model, versioning and migration rules; then a minimal local implementation if approved | KOS-STUDIO-001 approved; OD-03, OD-04, OD-05, OD-14, OD-15, OD-16 decided; an SDK release exists |
+| 2 | KOS-STUDIO-003 | V2-M3, `V2-M3-STUDIO-001` (planning allocation, D-174) | Capability discovery and integration contract over approved contracts; dependency register kept current | KOS-STUDIO-001 approved; the contracts it lists are approved; draft contracts stay unpinned |
+| 3 | KOS-STUDIO-004 | Not allocated (pending the D-144 re-plan of M4, D-174) | Developer workflows, templates, sample-project workflow and documentation | KOS-STUDIO-001 to 003 approved; OD-07 resolved |
 | Later | Extension points | Not scheduled | Simulation, Control Plane (through the SDK) and telemetry | Approved upstream contract and its owner decision |
 
-The V2-M2, V2-M3 and V2-M4 alignments are suggestions only. They follow the existing program register, which lists Studio planning rows in M4 under Community (see OD-07), and the program decides.
+The V2-M2 and V2-M3 alignments are program planning allocations (D-174), not delivery commitments. KOS-STUDIO-004 is not allocated: the program phase M4 is titled Booking & Commercial, and the Studio developer-workflow rows sit at M4 in the plan register only as provisional planning anchors until the D-144 re-plan.
 
 ## Risks
 

@@ -1,7 +1,7 @@
 # KOS-STUDIO-004 — Developer workflows and documentation
 
 Status: PROPOSED. Planning record only: no weight, no credit, not approved, not started. It is not authorisation to implement.
-Local milestone: Not allocated (the program assigns it).
+Local milestone: Not allocated (the program decides after the D-144 re-plan of M4, D-174).
 Dependencies: KOS-STUDIO-001 to 003 approved.
 
 Objective: Define the developer workflows Studio supports, the user experience around them, and the documentation, including a demonstrable sample-project workflow.

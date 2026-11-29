@@ -1,7 +1,7 @@
 # KOS-STUDIO-003 — Capability discovery and integration
 
 Status: PROPOSED. Planning record only: no weight, no credit, not approved, not started. It is not authorisation to implement.
-Local milestone: Not allocated (the program assigns it).
+Local milestone: V2-M3-STUDIO-001 (program planning allocation, D-174; limited to approved contracts and the SDK boundary, not a delivery commitment).
 Dependencies: KOS-STUDIO-001 approved; approved, versioned contracts of the capabilities Studio consumes (Sense 0.1.0 is APPROVED; Motion, Mind and Skill are not yet approved).
 
 Objective: Define how Studio discovers the capabilities a project can use and integrates with them, by consuming existing Kritva contracts and never redefining them.
