@@ -5,8 +5,8 @@ This file is a reading aid. It adds no task, closes no milestone and creates no 
 | Task | Repository milestone | Program phase and planning date (D-160) | State |
 |---|---|---|---|
 | KOS-STUDIO-001 | `V2-M1-STUDIO-001` (D-167) | V2-M1, 2026-12-31 | Task APPROVED_PLAN (D-171); milestone PROPOSED |
-| KOS-STUDIO-002 | `V2-M2-STUDIO-001` (D-174) | V2-M2, 2027-02-15 | Task PROPOSED; planning allocation at risk |
-| KOS-STUDIO-003 | `V2-M3-STUDIO-001` (D-174) | V2-M3, 2027-04-15 | Task PROPOSED; planning allocation |
+| KOS-STUDIO-002 | `V2-M2-STUDIO-001` (D-174) | V2-M2, 2027-02-15 | Task APPROVED_PLAN for Part A only; planning allocation at risk |
+| KOS-STUDIO-003 | `V2-M3-STUDIO-001` (D-174) | V2-M3, 2027-04-15 | Task APPROVED_PLAN for Part A only; planning allocation |
 | KOS-STUDIO-004 | Not allocated | Pending the D-144 re-plan of M4 | Task PROPOSED |
 
 - Allocations are planning targets with the D-160 dates. They are not task approvals, not delivery commitments and not baseline entries, and they carry no weight or credit.

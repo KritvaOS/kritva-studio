@@ -1,6 +1,6 @@
 # KOS-STUDIO-003 — Capability discovery and integration
 
-Status: PROPOSED (definition refined 2026-11-29 for owner approval). Planning record only: no credit, not approved, not started. It is not authorisation to implement.
+Status: APPROVED_PLAN for Part A, the specification (owner, 2026-11-29, interim D-047, not independent). Part B, the implementation, is not approved and not started. The task is not complete or accepted, is not in a program baseline and earns no credit, and it is not authorisation to implement.
 Local milestone: V2-M3-STUDIO-001 (program planning allocation, D-174; limited to approved contracts and the SDK boundary, not a delivery commitment).
 Dependencies: KOS-STUDIO-001 approved (done, D-171); approved, versioned contracts of the capabilities Studio consumes (Sense 0.1.0 is APPROVED; Motion, Mind and Skill are not yet approved); Part A can proceed independently of KOS-STUDIO-002 completing: it uses the proposed KOS-STUDIO-002 project contract as an input, and any incompatible change is reconciled before implementation. Part B needs a compatible released SDK, approved contracts and the agreed KOS-STUDIO-002 project contract.
 

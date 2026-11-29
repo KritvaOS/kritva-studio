@@ -1,6 +1,6 @@
 # Acceptance Criteria — KOS-STUDIO-002
 
-Status: PROPOSED (refined 2026-11-29). These criteria cover Part A, the specification. Part A acceptance does not satisfy or authorise Part B, which has its own criteria and approval. Each criterion is verified against a specific document at the evidence commit; none is verified by implementation.
+Status: APPROVED_PLAN for Part A (owner, 2026-11-29, interim D-047, not independent). The owner-approval criterion is recorded for the specification work, not for its acceptance. These criteria cover Part A, the specification. Part A acceptance does not satisfy or authorise Part B, which has its own criteria and approval. Each criterion is verified against a specific document at the evidence commit; none is verified by implementation.
 
 | ID | Criterion | Verification |
 |---|---|---|
