@@ -1,0 +1,23 @@
+name: planning-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  planning-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Test and run the planning check
+        run: |
+          python3 -m unittest discover -s tests/planning_check -v
+          python3 scripts/check_planning.py

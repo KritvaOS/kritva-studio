@@ -1,2 +1,96 @@
-# kritva-studio
-kritva studo
+# Kritva Studio
+
+> Developer workbench for building on the Kritva Open Robotic Computing Platform. This repository is in planning: no Studio code exists yet.
+
+| Property | Value |
+|---|---|
+| Project | KritvaOS |
+| Repository | `KritvaOS/kritva-studio` |
+| Repository Type | Application (planned developer tool) |
+| Visibility Class | Not yet decided (owner decision pending) |
+| GitHub Setting | Not observed from this repository's records |
+| Lifecycle Status | PLANNING |
+| Repository Owner | Project owner |
+| Architecture | Not yet defined; it is the deliverable of [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md) |
+| Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) (local mapping; none allocated or closed) |
+| Tasks | [planning/TASKS.md](planning/TASKS.md) (four proposed tasks, none approved or started) |
+| Acceptance Criteria | [planning/tasks/](planning/tasks/KOS-STUDIO-001/ACCEPTANCE_CRITERIA.md) (PROPOSED, one file per task) |
+| Status Reporting | Not onboarded; there is no `status/status.json` yet |
+| License | [LICENSE](LICENSE) (Apache-2.0) |
+
+## Purpose and Scope
+
+Kritva Studio is the planned developer workbench for Kritva: workspace and project handling, discovery of the capabilities a project can use, and developer workflows on top of them. It consumes the contracts that the other Kritva components own. It does not redefine them.
+
+This repository currently holds planning records only. A proposal here is not an approved program task or milestone, and nothing here claims implementation, test results or release readiness.
+
+## Position in the KritvaOS Ecosystem
+
+Studio sits at the developer end of the platform. It is expected to use the Kritva SDK and the approved Sense, Motion, Mind and Skill contracts, and to reach the Control Plane and simulation only through approved interfaces. These relationships are proposals until [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md) is reviewed.
+
+Placement history: kritva-program D-144 placed Studio inside `kritvaos-community`; D-166 (2026-11-29) superseded that for Studio and registered this repository.
+
+## Documents to Read First
+
+[AGENTS.md](AGENTS.md) for agent and contributor rules, [planning/TASKS.md](planning/TASKS.md) for the task register, and [planning/README.md](planning/README.md) for how planning records are organised.
+
+## Repository Structure and File Responsibilities
+
+| Path | Responsibility |
+|---|---|
+| `planning/` | Task register, milestone mapping and one folder per task with its definition and acceptance criteria |
+| `scripts/` | Planning check, README check and commit-message check |
+| `tests/` | Tests for those scripts |
+| `.github/` | Code owners, pull request template and workflows |
+
+## Architecture
+
+Not yet defined. Studio scope, architecture and system boundaries are the objective of KOS-STUDIO-001. Until it is reviewed and approved by the owner, nothing here is an architecture decision.
+
+## Milestones and Implementation Plan
+
+The program records `V2-M1` (phase STUDIO, planning target 2026-12-31) in kritva-program. A repository milestone for Studio is not yet registered there; [planning/MILESTONE.md](planning/MILESTONE.md) explains the local mapping and why it is provisional.
+
+## Status Reporting and Program Integration
+
+This repository does not report status yet. kritva-program owns the baseline, approvals and generated progress views, and this repository never changes them. Studio stays UNVERIFIED in program status until a status source is onboarded under the program's rules.
+
+## Dependencies and Interfaces
+
+Studio will consume approved, versioned contracts owned by Sense, Motion, Mind, Skill, the SDK and the Control Plane. Draft contracts stay unpinned. The dependency record is part of KOS-STUDIO-003.
+
+## Tasks and Acceptance Criteria
+
+KOS-STUDIO-001 to KOS-STUDIO-004 are PROPOSED. They are planning records with no weight and no credit, and they do not authorise implementation. See [planning/TASKS.md](planning/TASKS.md).
+
+## Toolchain and Development Workflow
+
+There is no build or runtime yet. The only tooling is the planning, README and commit-message checks run by `make check`.
+
+## Build, Test, Regression and Validation
+
+`make check` runs `scripts/check_planning.py`, the README check and the unit tests. A passing check shows that the planning records are well-formed. It does not show that any Studio feature exists or works.
+
+## Git Workflow and Review
+
+Work on a branch and open a pull request; do not push to `main`. Commit messages use `type(scope): summary` with exactly one `Task:` or `Tasks:` footer (`Tasks: None (reason)` only for docs or chore). Do not add AI-session trailers. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Safety and Security
+
+Never commit credentials, tokens, private keys, production data or personal data. See [SECURITY.md](SECURITY.md). Studio is a developer tool and makes no safety or physical-validation claim.
+
+## Release and Versioning
+
+No release exists and none is planned in this repository yet. Release rules will be defined when the owner approves an implementation plan.
+
+## Ownership and Escalation
+
+The project owner decides scope, architecture and releases; AI advice is advisory only. Security issues go through the private route in [SECURITY.md](SECURITY.md).
+
+## Related Repositories and References
+
+[kritva-program](https://github.com/KritvaOS/kritva-program) (decisions, baseline, approvals), [kritvaos-community](https://github.com/KritvaOS/kritvaos-community), [kritva-sdk](https://github.com/KritvaOS/kritva-sdk), and the Sense, Motion, Mind and Skill repositories under `KritvaOS`.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
