@@ -13,7 +13,7 @@
 | Repository Owner | Project owner |
 | Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) (approved direction for [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md); not complete or accepted) |
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) (local mapping; none allocated or closed) |
-| Tasks | [planning/TASKS.md](planning/TASKS.md) (KOS-STUDIO-001 APPROVED_PLAN, KOS-STUDIO-002 to 004 proposed; none started) |
+| Tasks | [planning/TASKS.md](planning/TASKS.md) (KOS-STUDIO-001 APPROVED_PLAN, KOS-STUDIO-002 and 003 APPROVED_PLAN for Part A, KOS-STUDIO-004 proposed; none started) |
 | Acceptance Criteria | [planning/tasks/](planning/tasks/KOS-STUDIO-001/ACCEPTANCE_CRITERIA.md) (one file per task) |
 | Status Reporting | Not onboarded; there is no `status/status.json` yet |
 | License | [LICENSE](LICENSE) (Apache-2.0) |
@@ -62,7 +62,7 @@ Studio will consume approved, versioned contracts owned by Sense, Motion, Mind, 
 
 ## Tasks and Acceptance Criteria
 
-KOS-STUDIO-001 is APPROVED_PLAN (plan and architecture direction, owner, 2026-11-29); KOS-STUDIO-002 to KOS-STUDIO-004 are PROPOSED. They are planning records that earn no credit and do not authorise implementation. See [planning/TASKS.md](planning/TASKS.md).
+KOS-STUDIO-001 is APPROVED_PLAN (plan and architecture direction, owner, 2026-11-29); KOS-STUDIO-002 and KOS-STUDIO-003 are APPROVED_PLAN for Part A, the specification, only (owner, 2026-11-29); KOS-STUDIO-004 is PROPOSED. They are planning records that earn no credit and do not authorise implementation. See [planning/TASKS.md](planning/TASKS.md).
 
 ## Toolchain and Development Workflow
 

@@ -1,6 +1,6 @@
 # KOS-STUDIO-002 — Workspace and project lifecycle
 
-Status: PROPOSED (definition refined 2026-11-29 for owner approval). Planning record only: no credit, not approved, not started. It is not authorisation to implement.
+Status: APPROVED_PLAN for Part A, the specification (owner, 2026-11-29, interim D-047, not independent). Part B, the implementation, is not approved and not started. The task is not complete or accepted, is not in a program baseline and earns no credit, and it is not authorisation to implement.
 Local milestone: V2-M2-STUDIO-001 (program planning allocation, D-174; a planning target at risk because no SDK release exists, not a delivery commitment).
 Dependencies: KOS-STUDIO-001 approved (done, D-171). Part A is independent of KOS-STUDIO-003 and of an SDK release. For Part B only, a compatible released SDK (OD-04).
 
