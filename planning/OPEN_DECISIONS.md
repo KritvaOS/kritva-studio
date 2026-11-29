@@ -1,10 +1,10 @@
 # Studio Open Decisions
 
-**Status:** On 2026-11-29 the owner adopted the proposed defaults of OD-02, OD-03, OD-04, OD-05, OD-14, OD-15 and OD-16 (interim D-047, not independent); OD-07 is resolved by D-169 and D-170. All other rows stay OPEN, and for them the proposed default is not a decision. OD-01 (visibility) has no proposed default and is still open. IDs are local and not reusable.
+**Status:** On 2026-11-29 the owner adopted the proposed defaults of OD-02, OD-03, OD-04, OD-05, OD-14, OD-15 and OD-16 (interim D-047, not independent); OD-07 is resolved by D-169 and D-170. OD-01 (visibility) was decided separately on 2026-11-29: PUBLIC (kritva-program D-172). All other rows stay OPEN, and for them the proposed default is not a decision. IDs are local and not reusable.
 
 | ID | Decision | Options | Proposed default | Decided by | Needed before | State |
 |---|---|---|---|---|---|---|
-| OD-01 | Repository visibility | PUBLIC; PRIVATE | None proposed; depends on the commercial and licensing plan | Owner | First non-planning content | OPEN |
+| OD-01 | Repository visibility | PUBLIC; PRIVATE | None proposed; depends on the commercial and licensing plan | Owner | First non-planning content | DECIDED 2026-11-29: PUBLIC (owner decision; kritva-program D-172) |
 | OD-02 | Front-end form beyond the first | CLI; desktop; web; editor extension | CLI first, others deferred | Owner | KOS-STUDIO-004 plan | DECIDED 2026-11-29 (proposed default adopted) |
 | OD-03 | Implementation language and stack | Python; TypeScript; C++ | Python, to match the SDK | Owner | Any code | DECIDED 2026-11-29 (proposed default adopted) |
 | OD-04 | SDK dependency | Consume the SDK with a supported version range, tested against an exact version; vendored schemas | Consume the SDK; no vendored schemas; blocked until an SDK release exists | Owner | KOS-STUDIO-002 plan | DECIDED 2026-11-29 (proposed default adopted) |

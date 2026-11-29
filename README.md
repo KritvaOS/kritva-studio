@@ -7,8 +7,8 @@
 | Project | KritvaOS |
 | Repository | `KritvaOS/kritva-studio` |
 | Repository Type | Application (planned developer tool) |
-| Visibility Class | Not yet decided (owner decision pending) |
-| GitHub Setting | Not observed from this repository's records |
+| Visibility Class | PUBLIC (owner decision, 2026-11-29, interim D-047 not independent; kritva-program record D-172; no release review is recorded) |
+| GitHub Setting | PUBLIC, the same as the class; OWNER-ATTESTED, UNVERIFIED: no independent check of the setting and no verification date is recorded here |
 | Lifecycle Status | PLANNING |
 | Repository Owner | Project owner |
 | Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) (approved direction for [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md); not complete or accepted) |
