@@ -75,6 +75,8 @@ There is no build or runtime yet. The only tooling is the planning, README and c
 
 Work on a branch and open a pull request; do not push to `main`. Commit messages use `type(scope): summary` with exactly one `Task:` or `Tasks:` footer (`Tasks: None (reason)` only for docs or chore). Do not add AI-session trailers. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Every push command is given with its pull-request title and body (see the rule in [CONTRIBUTING.md](CONTRIBUTING.md)).
+
 ## Safety and Security
 
 Never commit credentials, tokens, private keys, production data or personal data. See [SECURITY.md](SECURITY.md). Studio is a developer tool and makes no safety or physical-validation claim.
