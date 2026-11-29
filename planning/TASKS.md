@@ -5,9 +5,9 @@
 | Task ID | Title | Local milestone | Status | Dependency |
 |---|---|---|---|---|
 | KOS-STUDIO-001 | Studio scope and architecture | V2-M1-STUDIO-001 | APPROVED_PLAN | Studio ownership location decided (done, D-166) |
-| KOS-STUDIO-002 | Workspace and project lifecycle | Not allocated | PROPOSED | KOS-STUDIO-001 approved |
-| KOS-STUDIO-003 | Capability discovery and integration | Not allocated | PROPOSED | KOS-STUDIO-001 approved |
-| KOS-STUDIO-004 | Developer workflows and documentation | Not allocated | PROPOSED | KOS-STUDIO-001 to 003 approved |
+| KOS-STUDIO-002 | Workspace and project lifecycle | V2-M2-STUDIO-001 (planning allocation, D-174) | PROPOSED | KOS-STUDIO-001 approved; a compatible released SDK for SDK-dependent implementation |
+| KOS-STUDIO-003 | Capability discovery and integration | V2-M3-STUDIO-001 (planning allocation, D-174) | PROPOSED | KOS-STUDIO-001 approved; approved contracts (Sense 0.1.0) and the SDK boundary |
+| KOS-STUDIO-004 | Developer workflows and documentation | Not allocated (pending the program D-144 re-plan of M4) | PROPOSED | KOS-STUDIO-001 to 003 approved |
 
 Allowed statuses: PROPOSED, APPROVED_PLAN, IN_PROGRESS, COMPLETE. IDs are stable and not reusable. Each task has a definition and acceptance criteria under `planning/tasks/<ID>/`.
 
