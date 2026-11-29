@@ -14,7 +14,7 @@ Define how Studio learns which capabilities a project can use, how it decides wh
 | Contract | A versioned interface definition owned by a capability repository, for example the `sense`, `stream` and `frame_graph` contracts. A capability can have several |
 | Contract status | The status the owning repository records for a contract, in the existing Kritva terms (MATURITY_MODEL section 4) |
 | SDK-supported | A contract and exact version that the installed SDK reports as supported (section 4.2) |
-| Register | The curated Studio record of upstream metadata and evidence (DEPENDENCY_REGISTER_RULE, PR2). It is metadata only |
+| Register | The curated Studio record of upstream metadata and evidence (DEPENDENCY_REGISTER_RULE). It is metadata only |
 | Evidence | A reference that a fact was observed: an exact revision, its source location, its type, a date and who checked it (section 4.4) |
 | Discovery | Reading the SDK and the register to produce the listing of section 6. It is read-only |
 
@@ -56,11 +56,11 @@ Only metadata: the capability and contract identifiers, the owning repository, t
 
 ### 4.4 Evidence
 
-An evidence record names: the exact revision observed (a commit identifier or a release tag, never a branch name), the type of evidence (for example a decision record, an approved contract manifest, a release artifact, a CI record), the source location within that revision, the date it was observed, and who observed it. A revision proves which source was inspected; it does not by itself prove that the owner approved the status, and the evidence type and location say what was relied on. No uniform file layout is required of upstream repositories. The detailed format and the maintenance rule are in DEPENDENCY_REGISTER_RULE (PR2).
+An evidence record names: the exact revision observed (a commit identifier or a release tag, never a branch name), the type of evidence (for example a decision record, an approved contract manifest, a release artifact, a CI record), the source location within that revision, the date it was observed, and who observed it. A revision proves which source was inspected; it does not by itself prove that the owner approved the status, and the evidence type and location say what was relied on. No uniform file layout is required of upstream repositories. The detailed format and the maintenance rule are in DEPENDENCY_REGISTER_RULE.
 
 ### 4.5 Freshness
 
-Evidence has a freshness condition that is independent of contract status. Evidence is current, due for review or stale; this is not a contract status and MUST NOT be reported as one. Stale or missing evidence means the fact is not currently verified. An old approval record is not current verification. The re-verification triggers and the proposed age limit are in DEPENDENCY_REGISTER_RULE (PR2); the age limit is a proposal until the owner approves it.
+Evidence has a freshness condition that is independent of contract status. Evidence is current, due for review or stale; this is not a contract status and MUST NOT be reported as one. Stale or missing evidence means the fact is not currently verified. An old approval record is not current verification. The re-verification triggers and the proposed age limit are in DEPENDENCY_REGISTER_RULE; the age limit is a proposal until the owner approves it.
 
 ### 4.6 Combining the sources
 
@@ -117,7 +117,7 @@ Given a project, discovery reports observations. They are not a second compatibi
 | Pinned but not listed in `required_capabilities`, or required but never pinned | Declaration inconsistency | Reported as an observation only; 002 decides its severity |
 | Not required | No relationship | Listed with no project relationship |
 
-The distinction in the last two evidence rows is deliberate: contrary evidence (a conflict or a non-approved status) blocks; absence of current evidence warns. The exact diagnostic codes are defined in PR2 and use the 002 diagnostic record.
+The distinction in the last two evidence rows is deliberate: contrary evidence (a conflict or a non-approved status) blocks; absence of current evidence warns. The diagnostic codes are in DISCOVERY_DIAGNOSTICS_AND_SCENARIOS and use the 002 diagnostic record.
 
 ## 8. Fail-safe and read-only rules
 
@@ -143,4 +143,4 @@ The distinction in the last two evidence rows is deliberate: contrary evidence (
 
 ## 10. Open items for Part B
 
-The register's shipped encoding and how Studio finds it; how the SDK is queried when several versions are installed; the form of the pin-eligibility result; the discovery diagnostic names (PR2 proposes them); and how the listing is ordered. None is decided here.
+The register's shipped encoding and how Studio finds it; how the SDK is queried when several versions are installed; the form of the pin-eligibility result; the discovery diagnostic names (proposed in DISCOVERY_DIAGNOSTICS_AND_SCENARIOS); and how the listing is ordered. None is decided here.
