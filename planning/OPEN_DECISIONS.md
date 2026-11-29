@@ -1,6 +1,6 @@
 # Studio Open Decisions
 
-**Status:** On 2026-11-29 the owner adopted the proposed defaults of OD-02, OD-03, OD-04, OD-05, OD-14, OD-15 and OD-16 (interim D-047, not independent); OD-07 is resolved by D-169 and D-170. OD-01 (visibility) was decided separately on 2026-11-29: PUBLIC (kritva-program D-172). All other rows stay OPEN, and for them the proposed default is not a decision. IDs are local and not reusable.
+**Status:** On 2026-11-29 the owner adopted the proposed defaults of OD-02, OD-03, OD-04, OD-05, OD-14, OD-15 and OD-16 (interim D-047, not independent); OD-07 is resolved by D-169 and D-170. OD-01 (visibility) was decided separately on 2026-11-29: PUBLIC (kritva-program D-172). On 2026-11-29 the owner also adopted the proposed defaults of OD-08, OD-10, OD-11 and OD-17 (kritva-program D-173). All other rows stay OPEN, and for them the proposed default is not a decision. IDs are local and not reusable.
 
 | ID | Decision | Options | Proposed default | Decided by | Needed before | State |
 |---|---|---|---|---|---|---|
@@ -11,15 +11,15 @@
 | OD-05 | Project file format and where its schema lives | Versioned plain files in this repository; shared contract repository | Versioned plain files, schema in this repository | Owner | KOS-STUDIO-002 | DECIDED 2026-11-29 (proposed default adopted) |
 | OD-06 | Status-source onboarding | Onboard `status/status.json` now; after the first approved task | After the first approved task | Owner and program | First credit request | OPEN |
 | OD-07 | Community Studio planning rows (PROPOSED-NEW-COMMUNITY-011-01 and 011-02) | Re-home to Studio with a mapping; leave in Community | Re-home with a no-double-credit mapping to KOS-STUDIO-004 | Owner (kritva-program) | Register re-plan | DECIDED (D-169, D-170) |
-| OD-08 | Control Plane integration path | Through the SDK only; direct client | Through the SDK only | Owner | Control Plane contract approved | OPEN |
+| OD-08 | Control Plane integration path | Through the SDK only; direct client | Through the SDK only | Owner | Control Plane contract approved | DECIDED 2026-11-29 (proposed default adopted; kritva-program D-173) |
 | OD-09 | Simulation integration timing | After a Sim placement decision and artifact interface; earlier with a stub | After placement and interface | Owner | Sim decision | OPEN |
-| OD-10 | Plugin or extension mechanism | None; proposed later with a security review | None in the first release | Owner | Any extension work | OPEN |
-| OD-11 | Telemetry and privacy of Studio itself | None collected; opt-in | None collected | Owner | First release | OPEN |
+| OD-10 | Plugin or extension mechanism | None; proposed later with a security review | None in the first release | Owner | Any extension work | DECIDED 2026-11-29 (proposed default adopted; kritva-program D-173) |
+| OD-11 | Telemetry and privacy of Studio itself | None collected; opt-in | None collected | Owner | First release | DECIDED 2026-11-29 (proposed default adopted; kritva-program D-173) |
 | OD-12 | Program milestones for KOS-STUDIO-002 to 004 | Allocate in V2-M2 to V2-M4; other | Program decides; see the implementation plan | Owner (kritva-program) | Task approval | OPEN |
 | OD-13 | Release and distribution | Package index; installer; source only | Not decided | Owner | First release | OPEN |
 | OD-14 | Initial developer platform | Ubuntu Linux; other | Ubuntu Linux is a candidate; the owner confirms | Owner | KOS-STUDIO-002 plan | DECIDED 2026-11-29 (proposed default adopted) |
 | OD-15 | Project environment mechanism and limits | Standard venv-based; other; none | Declare, create and inspect only, with stated isolation limits | Owner | KOS-STUDIO-002 | DECIDED 2026-11-29 (proposed default adopted) |
 | OD-16 | Robot assembly manifest | Optional target profile field only; full assembly model in the first release; later | Optional profile field only; full model deferred | Owner | KOS-STUDIO-002 | DECIDED 2026-11-29 (proposed default adopted) |
-| OD-17 | Capability maturity vocabulary | Reuse the existing Kritva contract status terms; add Studio terms | Reuse existing terms, add only what is missing | Owner | KOS-STUDIO-003 | OPEN |
+| OD-17 | Capability maturity vocabulary | Reuse the existing Kritva contract status terms; add Studio terms | Reuse existing terms, add only what is missing | Owner | KOS-STUDIO-003 | DECIDED 2026-11-29 (proposed default adopted; kritva-program D-173) |
 
 OD-14 to OD-16 came from the earlier ChatGPT Studio discussion as reported in review; the owner confirmed them on 2026-11-29 by adopting their defaults. OD-15 fixes the expected developer outcome and its stated limits, not a particular environment manager; the mechanism is chosen in KOS-STUDIO-002.
