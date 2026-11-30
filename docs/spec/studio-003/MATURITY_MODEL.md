@@ -25,7 +25,7 @@ An approved contract does not mean a complete operational implementation exists.
 | 4 | Integration test | Is there a recorded test result that exercises the contract with a consumer? | A CI or test record on an exact commit that states what was run and its result | A test that exists but whose result is not recorded; a result for a different commit |
 | 5 | Operational support | Does the owner record support for operating it (supported versions, maintenance, known limits)? | An owner support statement at an exact revision | Any statement about safety, real-time behaviour or physical validation, which Studio does not make |
 
-Layer 2 is the only layer that the first release can establish from the installed SDK at run time. Layers 1, 3, 4 and 5 are established only from register evidence (DEPENDENCY_REGISTER_RULE, PR2).
+Layer 2 is the only layer that the first release can establish from the installed SDK at run time. Layers 1, 3, 4 and 5 are established only from register evidence (DEPENDENCY_REGISTER_RULE).
 
 ## 4. Layer 1: contract status
 
@@ -78,15 +78,15 @@ If a later change needs a term that is not in this table, it is an OD-17 additio
 
 ## 9. First-release reading (illustrative)
 
-This table shows how the model reads for the contracts known today. It is illustrative, it is not a register, and it was not independently verified for this specification: the verified register is a PR2 deliverable. It will be corrected there, and a value that cannot be verified will be shown as awaiting verification.
+This table shows how the model reads for the contracts known today. It is illustrative and is not the register. The verified, dated register is [planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md](../../../planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md); where this table and the register differ, the register is right.
 
 | Contract | Layer 1 (as the existing registers record it) | Layer 2 | Layers 3 to 5 |
 |---|---|---|---|
 | Sense, stream and frame graph 0.1.0 | APPROVED | Evidence from the SDK's `supported_contracts()` for a pre-release SDK that has no tag or release | No evidence recorded |
-| Motion 0.1.0 | DRAFT | No evidence recorded | No evidence recorded |
-| Mind 0.1.0 | DRAFT | No evidence recorded | No evidence recorded |
+| Motion 0.1.0 | DRAFT (0.1.0-draft) | No evidence recorded | No evidence recorded |
+| Mind 0.1.0 | PROPOSED (0.1.0-draft) | No evidence recorded | No evidence recorded |
 | Skill | PROPOSED, no schema | No evidence recorded | No evidence recorded |
-| Control Plane API | A 0.x proposal; the term is mapped in PR2 | No evidence recorded | No evidence recorded |
+| Control Plane API | DRAFT (a 0.x proposal, not approved) | No evidence recorded | No evidence recorded |
 | Simulation | NOT_AVAILABLE | No evidence recorded | No evidence recorded |
 
 Reading Sense: the contract can be listed and a project can be validated against it through the SDK. Nothing in this table says that Studio runs a Sense workflow, that an integration test passed, or that it is supported in operation.
