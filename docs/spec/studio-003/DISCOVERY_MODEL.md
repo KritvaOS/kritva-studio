@@ -60,7 +60,7 @@ An evidence record names: the exact revision observed (a commit identifier or a 
 
 ### 4.5 Freshness
 
-Evidence has a freshness condition that is independent of contract status. Evidence is current, due for review or stale; this is not a contract status and MUST NOT be reported as one. Stale or missing evidence means the fact is not currently verified. An old approval record is not current verification. The re-verification triggers and the proposed age limit are in DEPENDENCY_REGISTER_RULE; the age limit is a proposal until the owner approves it.
+Evidence has a freshness condition that is independent of contract status. Evidence is current or stale; this is not a contract status and MUST NOT be reported as one. Stale or missing evidence means the fact is not currently verified. An old approval record is not current verification. The re-verification triggers and the maximum age of 90 days, which the owner approved on 2026-11-30, are in DEPENDENCY_REGISTER_RULE.
 
 ### 4.6 Combining the sources
 

@@ -68,9 +68,8 @@ Freshness is a condition of the evidence, independent of the contract's status. 
 
 | Condition | Meaning |
 |---|---|
-| Current | The evidence was observed within the review age and no re-verification trigger has occurred since |
-| Due for review | The review age is near or a trigger is pending |
-| Stale | The review age has passed, or a trigger occurred and the entry was not re-verified |
+| Current | The evidence is younger than the maximum age and no re-verification trigger has occurred since it was observed |
+| Stale | The maximum age has been reached, or a trigger occurred and the entry was not re-verified |
 
 Re-verification triggers (event-driven):
 
@@ -80,7 +79,7 @@ Re-verification triggers (event-driven):
 4. The kritva-program planning inventory or a program decision changes the recorded status of a contract.
 5. A conflict or an inconsistency is reported (DISCOVERY_MODEL section 4.6, MATURITY_MODEL section 6).
 
-Age-based review: a maximum age after which an entry is due for review and then stale. A default of 90 days is PROPOSED. It is not normative until the owner approves it, and the first release SHOULD NOT claim a freshness guarantee beyond the age the owner approves.
+Age-based limit: the maximum age of register evidence is 90 days. The owner approved this maximum on 2026-11-30 (chat; to be recorded in kritva-program). Evidence is stale on and after the date that is 90 calendar days after its observation date, counting UTC dates: evidence observed on 2026-11-29 is current through 2027-02-26 and stale from 2027-02-27. Where an observation time is recorded it MAY be kept, but the date rule decides. Only the maximum age is approved. No warning threshold before 90 days, no automatic re-verification mechanism and no implementation behaviour is approved or implied, and an intermediate state is not defined here; the first release SHOULD NOT claim a freshness guarantee beyond the maximum age.
 
 A release candidate review is an additional checkpoint. It does not replace the event-driven triggers or the age limit.
 
@@ -112,4 +111,4 @@ The register lists the SDK, the Sense, stream and frame graph contracts, and the
 
 ## 10. Open items for Part B
 
-The shipped encoding and its version; how Studio finds the snapshot and states its date; the mechanical checks of section 7; how the age limit is configured once approved; and whether a project can record the snapshot it was validated against. None is decided here. The age limit of 90 days is a proposal for the owner.
+The shipped encoding and its version; how Studio finds the snapshot and states its date; the mechanical checks of section 7; whether the age limit is configurable and how an observation time is recorded; and whether a project can record the snapshot it was validated against. None is decided here. The maximum age of 90 days is approved; an early-warning threshold would be a separate owner decision.

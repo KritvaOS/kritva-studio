@@ -71,7 +71,7 @@ Per OD-17, the existing contract status terms are reused and a new term needs a 
 |---|---|
 | APPROVED, DRAFT, PROPOSED, NOT_AVAILABLE | The existing Kritva contract status terms (section 4) |
 | Evidence recorded, no evidence recorded | Descriptive wording, not a status term (section 5) |
-| Current, due for review, stale | Freshness wording for evidence, not a contract status (DISCOVERY_MODEL section 4.5) |
+| Current, stale | Freshness wording for evidence, not a contract status (DISCOVERY_MODEL section 4.5) |
 | COMPATIBLE, COMPATIBLE_WITH_WARNING, INCOMPATIBLE, UNAVAILABLE | KOS-STUDIO-002 compatibility outcomes, reused and not redefined |
 
 If a later change needs a term that is not in this table, it is an OD-17 addition and needs a recorded owner decision before it is used. No such addition is proposed here.

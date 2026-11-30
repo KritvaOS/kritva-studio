@@ -1,6 +1,6 @@
 # KOS-STUDIO-002 Part A: Workspace and Project Lifecycle Specification
 
-**Status:** PROPOSED, complete specification awaiting owner review. This is the Part A specification of [KOS-STUDIO-002](../../../planning/tasks/KOS-STUDIO-002/TASK.md), approved as a specification task only (D-176). It is documents only: no code, no schema files, no implementation. Part B, the implementation, is not approved and not started. Nothing here is accepted by the owner, in a program baseline, or credit-bearing.
+**Status:** PROPOSED, complete specification. Acceptance of Part A is the owner's decision and is recorded in kritva-program, not in this file. This is the Part A specification of [KOS-STUDIO-002](../../../planning/tasks/KOS-STUDIO-002/TASK.md), approved as a specification task only (D-176). It is documents only: no code, no schema files, no implementation. Part B, the implementation, is not approved and not started; it needs its own owner approval, a compatible released SDK and tests that run on its evidence commit. Nothing here is in a program baseline or credit-bearing, and nothing here authorises Part B.
 
 The specification was delivered in two pull requests. The first added this index, [PROJECT_CONTRACT.md](PROJECT_CONTRACT.md) and [LIFECYCLE.md](LIFECYCLE.md). The second added [COMPATIBILITY_AND_MIGRATION.md](COMPATIBILITY_AND_MIGRATION.md), [ENVIRONMENT.md](ENVIRONMENT.md) and [DIAGNOSTICS_AND_VALIDATION.md](DIAGNOSTICS_AND_VALIDATION.md) and completed the traceability below.
 
