@@ -39,7 +39,7 @@ The status term is the term the owner's own record uses. "Not stated" means the 
 | skill | Skill manifest and execution contract: no version, no schema | `kritva-skill` | "PROPOSED ... NORMATIVE CONTRACT APPROVAL PENDING UPSTREAM REVIEW"; normative schemas not yet implemented | PROPOSED | main at `6c2e04d4ae5d7769740e9f79f127b178693c8f25`; architecture package; `docs/architecture/README.md` package status and `README.md` implementation state | verified |
 | control-plane | Control Plane API v0.1 | `kritva-control-plane-api` | "DRAFT, PROPOSAL, NOT APPROVED ... a 0.x proposal"; a draft decision accepted is not approval of a contract version | DRAFT | main at `24a417a5d7528ab689bc417f4855721c63fb5837`; contract draft; `docs/contract-draft.md` status line; `README.md` | verified |
 | simulation | None | None: placement open | "Sim placement stays open" | NOT_AVAILABLE | kritva-program main at `b8a1f221cc19a3309d960e8008f6c43174907494`; decision record; `v2/DECISIONS.md` row D-144. No interface or artifact contract exists | verified |
-| core | Kritva Core R1.0 (C++ API) | `kritva-core` | A C++ library, lifecycle ACTIVE; release tag `kritva-core-r1.0` is commit `4acce3b60833abfe33168c4766405ab86ea73edc`, `VERSION` 1.0.0; the contract status term was not read | Not stated | main at `42253f9d9a81dd0823d383895d3c3f34d9a236bd`; `README.md` property table and overview; `VERSION` | awaiting verification of the status term; not a Studio dependency |
+| core | Kritva Core R1.0 (C++ API) | `kritva-core` | A C++ library, lifecycle ACTIVE, released as 1.0.0 (`CHANGELOG.md`); release tag `kritva-core-r1.0` is commit `4acce3b60833abfe33168c4766405ab86ea73edc`. The README says a label is a role, not an approval, and neither the README nor `API.md` declares a contract status in the Kritva terms | Not stated | main at `42253f9d9a81dd0823d383895d3c3f34d9a236bd`; `README.md` property table and document list, `API.md` header, `CHANGELOG.md`, `VERSION` | verified that no status term is declared; not a Studio dependency |
 
 Layer 2 (SDK interface) evidence:
 
@@ -60,8 +60,8 @@ Recorded under STUDIO-NFR-07. Studio does not change any upstream contract or te
 2. The Mind tag `v0.1.0` and the Mind task KOS-MIND-001 being accepted with waivers do not make the Mind contract approved: the contract README still says PROPOSED and not an interface others may rely on. The tag could be misread as a release of an approved contract.
 3. The Skill repository has no contract version or schema, so no version can be recorded for it.
 4. The SDK has no release, so Studio has no released SDK version to depend on.
-5. The status term of the Core contract was not read for this snapshot (section 2).
+5. Core declares no contract status in the Kritva terms, so none is recorded for it (section 2). It has no Python or network surface that Studio uses and is not a discovery provider.
 
 ## 5. Maintenance
 
-The rule is in DEPENDENCY_REGISTER_RULE: re-verify an entry when an upstream status or version changes and at each Studio release candidate; review an entry no later than the age limit the owner approves (a 90-day limit is proposed); every entry carries a revision, an evidence type, a location, a date and an observer; a branch name is never evidence.
+The rule is in DEPENDENCY_REGISTER_RULE: re-verify an entry when an upstream status or version changes and at each Studio release candidate; an entry is stale 90 calendar days after its observation date, a maximum the owner approved on 2026-11-30 (so every entry of this snapshot is stale from 2027-02-27 unless re-verified earlier); every entry carries a revision, an evidence type, a location, a date and an observer; a branch name is never evidence.
