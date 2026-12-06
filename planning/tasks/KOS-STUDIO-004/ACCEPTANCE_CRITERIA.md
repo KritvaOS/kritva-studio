@@ -10,3 +10,4 @@ Status: PROPOSED.
 | AC-004 | Documentation covers install, first project and troubleshooting, and links to owning repositories for contracts. | documentation review |
 | AC-005 | Overlap with the program register rows PROPOSED-NEW-COMMUNITY-011-01 and 011-02 is mapped, with no duplicated credit. | program mapping review |
 | AC-006 | The project owner approves the workflows. | owner approval |
+| AC-007 | The Studio CLI command inventory is specified, and each command maps to a workflow and to an approved capability or the SDK Python API; the CLI does not duplicate the SDK API. | CLI review |
