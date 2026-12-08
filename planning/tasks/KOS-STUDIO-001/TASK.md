@@ -1,6 +1,6 @@
 # KOS-STUDIO-001 — Studio scope and architecture
 
-Status: APPROVED_PLAN. The owner approved the plan and architecture direction on 2026-11-29 (interim D-047, not independent). The task is not complete or accepted, is not in a program baseline and earns no credit. It is not authorisation to implement.
+Status: COMPLETE (program acceptance pending). The owner approved the plan and architecture direction on 2026-11-29 (interim D-047, not independent). The deliverables are reviewed against AC-001 to AC-008 in [EVIDENCE.md](EVIDENCE.md). The task is not accepted until kritva-program records it, is not in a program baseline and earns no credit. It is not authorisation to implement.
 Local milestone: V2-M1-STUDIO-001 (registered by the program as PROPOSED, D-167).
 Dependencies: Studio ownership location decided (done, D-166); capability contract review of the V2-M1 exit conditions.
 

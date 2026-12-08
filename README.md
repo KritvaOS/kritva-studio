@@ -11,9 +11,9 @@
 | GitHub Setting | PUBLIC, the same as the class; OWNER-ATTESTED, UNVERIFIED: no independent check of the setting and no verification date is recorded here |
 | Lifecycle Status | PLANNING |
 | Repository Owner | Project owner |
-| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) (approved direction for [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md); not complete or accepted) |
+| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) (approved direction for [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md); task COMPLETE here, program acceptance pending) |
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) (local mapping; none allocated or closed) |
-| Tasks | [planning/TASKS.md](planning/TASKS.md) (KOS-STUDIO-001 APPROVED_PLAN, KOS-STUDIO-002 and 003 APPROVED_PLAN for Part A, KOS-STUDIO-004 proposed; none started) |
+| Tasks | [planning/TASKS.md](planning/TASKS.md) (KOS-STUDIO-001 COMPLETE, program acceptance pending; KOS-STUDIO-002 and 003 APPROVED_PLAN with Part A accepted; KOS-STUDIO-004 proposed; no implementation started) |
 | Acceptance Criteria | [planning/tasks/](planning/tasks/KOS-STUDIO-001/ACCEPTANCE_CRITERIA.md) (one file per task) |
 | Status Reporting | Not onboarded; there is no `status/status.json` yet |
 | License | [LICENSE](LICENSE) (Apache-2.0) |
@@ -26,19 +26,19 @@ This repository currently holds planning records only. A proposal here is not an
 
 ## Position in the KritvaOS Ecosystem
 
-Studio sits at the developer end of the platform. It is expected to use the Kritva SDK and the approved Sense, Motion, Mind and Skill contracts, and to reach the Control Plane and simulation only through approved interfaces. These relationships are proposals until [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md) is reviewed.
+Studio sits at the developer end of the platform. It is expected to use the Kritva SDK and the approved Sense, Motion, Mind and Skill contracts, and to reach the Control Plane and simulation only through approved interfaces. These relationships are the approved direction of [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md) (kritva-program D-171); they are not integrations that exist.
 
 Placement history: kritva-program D-144 placed Studio inside `kritvaos-community`; D-166 (2026-11-29) superseded that for Studio and registered this repository.
 
 ## Documents to Read First
 
-[AGENTS.md](AGENTS.md) for agent and contributor rules, [planning/TASKS.md](planning/TASKS.md) for the task register, [planning/README.md](planning/README.md) for how planning records are organised, and the KOS-STUDIO-001 proposal: [ARCHITECTURE.md](ARCHITECTURE.md), [REQUIREMENTS.md](REQUIREMENTS.md), [planning/OPEN_DECISIONS.md](planning/OPEN_DECISIONS.md) and [planning/IMPLEMENTATION_PLAN.md](planning/IMPLEMENTATION_PLAN.md). All of it is proposed and unapproved.
+[AGENTS.md](AGENTS.md) for agent and contributor rules, [planning/TASKS.md](planning/TASKS.md) for the task register, [planning/README.md](planning/README.md) for how planning records are organised, and the KOS-STUDIO-001 deliverables: [ARCHITECTURE.md](ARCHITECTURE.md), [REQUIREMENTS.md](REQUIREMENTS.md), [planning/OPEN_DECISIONS.md](planning/OPEN_DECISIONS.md) and [planning/IMPLEMENTATION_PLAN.md](planning/IMPLEMENTATION_PLAN.md). Their direction is owner-approved (D-171); choices not marked DECIDED stay proposals.
 
 ## Repository Structure and File Responsibilities
 
 | Path | Responsibility |
 |---|---|
-| `ARCHITECTURE.md`, `REQUIREMENTS.md` | Proposed Studio architecture and requirements (KOS-STUDIO-001; not approved) |
+| `ARCHITECTURE.md`, `REQUIREMENTS.md` | Studio architecture and requirements (KOS-STUDIO-001; approved direction, D-171) |
 | `planning/` | Task register, milestone mapping, dependency register, open decisions, implementation plan, and one folder per task with its definition and acceptance criteria |
 | `scripts/` | Planning check, README check and commit-message check |
 | `tests/` | Tests for those scripts |
@@ -46,7 +46,7 @@ Placement history: kritva-program D-144 placed Studio inside `kritvaos-community
 
 ## Architecture
 
-A proposed architecture is in [ARCHITECTURE.md](ARCHITECTURE.md): a local developer workbench with a headless core, contract-first and SDK-mediated. It is the KOS-STUDIO-001 proposal. Until the owner reviews and approves it, nothing here is an architecture decision.
+The architecture is in [ARCHITECTURE.md](ARCHITECTURE.md): a local developer workbench with a headless core, contract-first and SDK-mediated. The owner approved its direction for KOS-STUDIO-001 (D-171); only the positions marked DECIDED there are decisions.
 
 ## Milestones and Implementation Plan
 
@@ -62,7 +62,7 @@ Studio will consume approved, versioned contracts owned by Sense, Motion, Mind, 
 
 ## Tasks and Acceptance Criteria
 
-KOS-STUDIO-001 is APPROVED_PLAN (plan and architecture direction, owner, 2026-11-29); KOS-STUDIO-002 and KOS-STUDIO-003 are APPROVED_PLAN for Part A, the specification, only (owner, 2026-11-29); KOS-STUDIO-004 is PROPOSED. They are planning records that earn no credit and do not authorise implementation. See [planning/TASKS.md](planning/TASKS.md). The proposed Part A specification of KOS-STUDIO-002 is in [docs/spec/studio-002/](docs/spec/studio-002/README.md); it is documents only and not accepted.
+KOS-STUDIO-001 is COMPLETE in this repository (plan and architecture direction approved by the owner on 2026-11-29; program acceptance pending; evidence in [planning/tasks/KOS-STUDIO-001/EVIDENCE.md](planning/tasks/KOS-STUDIO-001/EVIDENCE.md)); KOS-STUDIO-002 and KOS-STUDIO-003 are APPROVED_PLAN for Part A, the specification, only (owner, 2026-11-29); KOS-STUDIO-004 is PROPOSED. They are planning records that earn no credit and do not authorise implementation. See [planning/TASKS.md](planning/TASKS.md). The Part A specifications of KOS-STUDIO-002 and KOS-STUDIO-003 are in [docs/spec/](docs/spec/); the owner accepted both on 2026-11-30 (kritva-program D-188). They are documents only.
 
 ## Toolchain and Development Workflow
 

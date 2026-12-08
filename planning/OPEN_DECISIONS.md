@@ -24,4 +24,6 @@
 
 OD-02 (CLI first) stands, and D-201 assigns the CLI to KOS-STUDIO-004 (Studio owns the CLI; the SDK owns the Python developer API). OD-06 and OD-12 were decided by D-201 on the date of that record; they are planning decisions and authorise no implementation.
 
+OD-09 stays OPEN. Its first condition is now met: Sim is placed in the separate repository `kritva-sim` (kritva-program D-206, D-208). The artifact interface (KOS-SIM-003) is approved to start but not accepted (D-216), so the decision still waits on it.
+
 OD-14 to OD-16 came from the earlier ChatGPT Studio discussion as reported in review; the owner confirmed them on 2026-11-29 by adopting their defaults. OD-15 fixes the expected developer outcome and its stated limits, not a particular environment manager; the mechanism is chosen in KOS-STUDIO-002.
