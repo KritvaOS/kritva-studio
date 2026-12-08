@@ -17,10 +17,10 @@ A local developer workbench, contract-first edition, as described in [ARCHITECTU
 | 0 | KOS-STUDIO-001 | V2-M1, planning target 2026-12-31 | Architecture, requirements, dependency register, open decisions and this plan, reviewed and approved | Owner approval; matching kritva-program change if scope changes |
 | 1 | KOS-STUDIO-002 | V2-M2, `V2-M2-STUDIO-001` (planning allocation, D-174; at risk, no SDK release) | Project and workspace contract, lifecycle model, versioning and migration rules; then a minimal local implementation if approved | KOS-STUDIO-001 approved; OD-03, OD-04, OD-05, OD-14, OD-15, OD-16 decided; an SDK release exists |
 | 2 | KOS-STUDIO-003 | V2-M3, `V2-M3-STUDIO-001` (planning allocation, D-174) | Capability discovery and integration contract over approved contracts; dependency register kept current | KOS-STUDIO-001 approved; the contracts it lists are approved; draft contracts stay unpinned |
-| 3 | KOS-STUDIO-004 | Not allocated (pending the D-144 re-plan of M4, D-174) | Developer workflows, templates, sample-project workflow and documentation | KOS-STUDIO-001 to 003 approved; OD-07 resolved |
+| 3 | KOS-STUDIO-004 | V2-M4 (planning allocation, D-201; no repository milestone yet) | Developer workflows, templates, sample-project workflow and documentation | KOS-STUDIO-001 to 003 approved; OD-07 resolved |
 | Later | Extension points | Not scheduled | Simulation, Control Plane (through the SDK) and telemetry | Approved upstream contract and its owner decision |
 
-The V2-M2 and V2-M3 alignments are program planning allocations (D-174), not delivery commitments. KOS-STUDIO-004 is not allocated: the program phase M4 is titled Booking & Commercial, and the Studio developer-workflow rows sit at M4 in the plan register only as provisional planning anchors until the D-144 re-plan.
+The V2-M2 and V2-M3 alignments are program planning allocations (D-174), not delivery commitments. KOS-STUDIO-004 is allocated to V2-M4 as a planning allocation (D-201); in kritva-program, M4 is developer experience and ecosystem (D-186).
 
 ## Risks
 
@@ -28,7 +28,7 @@ The V2-M2 and V2-M3 alignments are program planning allocations (D-174), not del
 |---|---|---|
 | Upstream contracts stay draft | Studio scope shrinks to Sense | Show draft status honestly; keep extension points; do not pin drafts |
 | SDK release not available when needed | KOS-STUDIO-002 blocked | Decide OD-04; plan around a released SDK version |
-| Overlap with Community Studio rows | Duplicated credit or confusion | Resolve OD-07 before registering any weight |
+| Overlap with Community Studio rows | Duplicated credit or confusion | Resolved: OD-07 decided by D-169 and D-170 (rows re-homed to Studio with a no-double-credit mapping) |
 | Scope growth into a runtime or simulator | Boundary violation | Keep the exclusions in [ARCHITECTURE.md](../ARCHITECTURE.md) and review against them |
 | Repository is PUBLIC (OD-01) | Sensitive or unreviewed content becomes world-readable | Review every change for public release (no secrets, no private Enterprise material, no unapproved claims) before merge; follow SECURITY.md |
 

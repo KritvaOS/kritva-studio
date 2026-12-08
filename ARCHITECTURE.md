@@ -79,11 +79,11 @@ An approved contract does not mean a complete operational implementation exists.
 
 ## Wording rules for Studio documents
 
-Say "Sense contract discovery and project validation", not "Studio supports Sense". Say "future contract integration, subject to approval" for Motion, Mind and Skill. Simulation, robot deployment, telemetry and Control Plane integration are deferred or out of scope, and desktop, web and editor front-ends are extension points. "Python" and "CLI first" are proposals until the owner decides. "Isolation" of a project environment must state its actual mechanism and limits and implies no security guarantee.
+Say "Sense contract discovery and project validation", not "Studio supports Sense". Say "future contract integration, subject to approval" for Motion, Mind and Skill. Simulation, robot deployment, telemetry and Control Plane integration are deferred or out of scope, and desktop, web and editor front-ends are extension points. Python (OD-03) and CLI first (OD-02) are owner decisions; other technology choices stay proposals until decided. "Isolation" of a project environment must state its actual mechanism and limits and implies no security guarantee.
 
 ## Dependencies and constraints
 
-Most upstream surfaces do not exist yet. The SDK has no release or tag and keeps a pre-release marker; it requires Python 3.12 or later and has no runtime dependencies, and Studio must respect both. Only the Sense 0.1.0 contracts are approved; Motion, Mind and Skill are draft or proposed; the Control Plane API is a 0.x proposal; Sim has no placement. The full table is in [planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md](planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md). The first release is therefore limited to what approved contracts allow, and anything else is an extension point.
+Most upstream surfaces do not exist yet. The SDK has no release or tag and keeps a pre-release marker; it requires Python 3.12 or later and has no runtime dependencies, and Studio must respect both. Only the Sense 0.1.0 contracts are approved; Motion, Mind and Skill are draft or proposed; the Control Plane API is a 0.x proposal; Sim is placed in the separate repository `kritva-sim` (kritva-program D-206, D-208) and has no approved artifact interface yet. The full table is in [planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md](planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md). The first release is therefore limited to what approved contracts allow, and anything else is an extension point.
 
 ## Security and safety
 
