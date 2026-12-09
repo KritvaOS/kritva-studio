@@ -15,7 +15,7 @@
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) (local mapping; none allocated or closed) |
 | Tasks | [planning/TASKS.md](planning/TASKS.md) (KOS-STUDIO-001 COMPLETE, program acceptance pending; KOS-STUDIO-002 and 003 APPROVED_PLAN with Part A accepted; KOS-STUDIO-004 proposed; no implementation started) |
 | Acceptance Criteria | [planning/tasks/](planning/tasks/KOS-STUDIO-001/ACCEPTANCE_CRITERIA.md) (one file per task) |
-| Status Reporting | Not onboarded; there is no `status/status.json` yet |
+| Status Reporting | [status/status.json](status/status.json) (schema 2.0), registered as a program status source under kritva-program D-224 |
 | License | [LICENSE](LICENSE) (Apache-2.0) |
 
 ## Purpose and Scope
@@ -54,7 +54,7 @@ The program records `V2-M1` (phase STUDIO, planning target 2026-12-31) in kritva
 
 ## Status Reporting and Program Integration
 
-This repository does not report status yet. kritva-program owns the baseline, approvals and generated progress views, and this repository never changes them. Studio stays UNVERIFIED in program status until a status source is onboarded under the program's rules.
+This repository reports task facts in [status/status.json](status/status.json) (see [status/README.md](status/README.md)); today that is KOS-STUDIO-001, COMPLETE. kritva-program owns the baseline, approvals and generated progress views, and this repository never changes them. Studio counts in program status once kritva-program registers this report as a source (D-224).
 
 ## Dependencies and Interfaces
 
