@@ -40,7 +40,7 @@ Placement history: kritva-program D-144 placed Studio inside `kritvaos-community
 |---|---|
 | `ARCHITECTURE.md`, `REQUIREMENTS.md` | Studio architecture and requirements (KOS-STUDIO-001; approved direction, D-171) |
 | `planning/` | Task register, milestone mapping, dependency register, open decisions, implementation plan, and one folder per task with its definition and acceptance criteria |
-| `scripts/` | Planning check, README check and commit-message check |
+| `scripts/` | Planning check, status report check, README check, and commit-message and commit-format checks |
 | `tests/` | Tests for those scripts |
 | `.github/` | Code owners, pull request template and workflows |
 
@@ -66,11 +66,11 @@ KOS-STUDIO-001 is COMPLETE in this repository (plan and architecture direction a
 
 ## Toolchain and Development Workflow
 
-There is no build or runtime yet. The only tooling is the planning, README and commit-message checks run by `make check`.
+There is no build or runtime yet. The only tooling is the planning, status report, README, commit-message and commit-format checks; `make check` runs all but the commit checks, which run in CI on each pull request (`make commit-format` runs the format check locally).
 
 ## Build, Test, Regression and Validation
 
-`make check` runs `scripts/check_planning.py`, the README check and the unit tests. A passing check shows that the planning records are well-formed. It does not show that any Studio feature exists or works.
+`make check` runs `scripts/check_planning.py`, `scripts/check_status.py` (validates `status/status.json` against its schema), the README check and the unit tests. A passing check shows that the planning records are well-formed. It does not show that any Studio feature exists or works.
 
 ## Git Workflow and Review
 
