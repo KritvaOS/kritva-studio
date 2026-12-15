@@ -21,3 +21,16 @@ jobs:
         run: |
           python3 -m unittest discover -s tests/planning_check -v
           python3 scripts/check_planning.py
+      - name: Test and run the status report check
+        run: |
+          python3 -m unittest discover -s tests/status_check -v
+          python3 scripts/check_status.py status
+      - name: Test the commit format checker
+        run: python3 -m unittest discover -s tests/commit_format_check -v
+      - name: Check the commit format of this pull request
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags --quiet --unshallow origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+          python3 scripts/security/check_commit_format.py --range "origin/${BASE_REF}..HEAD"
