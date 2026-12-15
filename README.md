@@ -11,9 +11,9 @@
 | GitHub Setting | PUBLIC, the same as the class; OWNER-ATTESTED, UNVERIFIED: no independent check of the setting and no verification date is recorded here |
 | Lifecycle Status | PLANNING |
 | Repository Owner | Project owner |
-| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) (approved direction for [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md); task COMPLETE here, program acceptance pending) |
+| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) (approved direction for [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md); task COMPLETE here and accepted in kritva-program D-219) |
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) (local mapping; none allocated or closed) |
-| Tasks | [planning/TASKS.md](planning/TASKS.md) (KOS-STUDIO-001 COMPLETE, program acceptance pending; KOS-STUDIO-002 and 003 APPROVED_PLAN with Part A accepted; KOS-STUDIO-004 proposed; no implementation started) |
+| Tasks | [planning/TASKS.md](planning/TASKS.md) (KOS-STUDIO-001 COMPLETE, accepted in kritva-program D-219; KOS-STUDIO-002 and 003 APPROVED_PLAN with Part A accepted; KOS-STUDIO-004 proposed; no implementation started) |
 | Acceptance Criteria | [planning/tasks/](planning/tasks/KOS-STUDIO-001/ACCEPTANCE_CRITERIA.md) (one file per task) |
 | Status Reporting | [status/status.json](status/status.json) (schema 2.0), registered as a program status source under kritva-program D-224 |
 | License | [LICENSE](LICENSE) (Apache-2.0) |
@@ -62,7 +62,7 @@ Studio will consume approved, versioned contracts owned by Sense, Motion, Mind, 
 
 ## Tasks and Acceptance Criteria
 
-KOS-STUDIO-001 is COMPLETE in this repository (plan and architecture direction approved by the owner on 2026-11-29; program acceptance pending; evidence in [planning/tasks/KOS-STUDIO-001/EVIDENCE.md](planning/tasks/KOS-STUDIO-001/EVIDENCE.md)); KOS-STUDIO-002 and KOS-STUDIO-003 are APPROVED_PLAN for Part A, the specification, only (owner, 2026-11-29); KOS-STUDIO-004 is PROPOSED. They are planning records that earn no credit and do not authorise implementation. See [planning/TASKS.md](planning/TASKS.md). The Part A specifications of KOS-STUDIO-002 and KOS-STUDIO-003 are in [docs/spec/](docs/spec/); the owner accepted both on 2026-11-30 (kritva-program D-188). They are documents only.
+KOS-STUDIO-001 is COMPLETE in this repository (plan and architecture direction approved by the owner on 2026-11-29; evidence in [planning/tasks/KOS-STUDIO-001/EVIDENCE.md](planning/tasks/KOS-STUDIO-001/EVIDENCE.md)); the owner accepted it in kritva-program D-219 (2026-12-08), and it is in the program baseline from v19 (D-220). KOS-STUDIO-002 and KOS-STUDIO-003 are APPROVED_PLAN for Part A, the specification, only (owner, 2026-11-29); KOS-STUDIO-004 is PROPOSED; neither is in the program baseline. These planning records carry no weight or credit (credit is recorded only in kritva-program) and do not authorise implementation. See [planning/TASKS.md](planning/TASKS.md). The Part A specifications of KOS-STUDIO-002 and KOS-STUDIO-003 are in [docs/spec/](docs/spec/); the owner accepted both on 2026-11-30 (kritva-program D-188). They are documents only.
 
 ## Toolchain and Development Workflow
 

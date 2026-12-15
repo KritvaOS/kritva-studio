@@ -1,6 +1,6 @@
 # Acceptance Criteria — KOS-STUDIO-001
 
-Status: APPROVED_PLAN. AC-007 is recorded for the plan and architecture direction on 2026-11-29 (owner, interim D-047, not independent). The task is not complete or accepted, and the matching kritva-program record (AC-008) is the follow-up decision.
+Status: APPROVED_PLAN. AC-007 is recorded for the plan and architecture direction on 2026-11-29 (owner, interim D-047, not independent). The task state is in [TASKS.md](../../TASKS.md); the matching kritva-program record (AC-008) is D-219, in which the owner accepted the task.
 
 | ID | Criterion | Verification |
 |---|---|---|
