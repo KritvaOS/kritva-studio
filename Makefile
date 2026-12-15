@@ -11,3 +11,4 @@ test:
 	python3 -m unittest discover -s tests/planning_check
 	python3 -m unittest discover -s tests/readme_check
 	python3 -m unittest discover -s tests/commit_message_check
+	python3 scripts/security/test_check_conflict_markers.py
