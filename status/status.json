@@ -26,7 +26,7 @@
         {
           "type": "software",
           "uri": "https://github.com/KritvaOS/kritva-studio/actions/runs/48123947490",
-          "description": "planning-check: PASS on main commit 9b38cf9 (Merge pull request #17, KOS-STUDIO-001 evidence package): planning records, task statuses and their program pins",
+          "description": "planning-check: PASS on main commit 9b38cf9 (Merge pull request #17, KOS-STUDIO-001 evidence package): planning records and task statuses",
           "commit": "9b38cf973a5310e7a60ebdaeca11a1a37659ceb1",
           "ci_run": "https://github.com/KritvaOS/kritva-studio/actions/runs/48123947490",
           "report_sha256": null,
