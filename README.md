@@ -40,7 +40,7 @@ Placement history: kritva-program D-144 placed Studio inside `kritvaos-community
 |---|---|
 | `ARCHITECTURE.md`, `REQUIREMENTS.md` | Studio architecture and requirements (KOS-STUDIO-001; approved direction, D-171) |
 | `planning/` | Task register, milestone mapping, dependency register, open decisions, implementation plan, and one folder per task with its definition and acceptance criteria |
-| `scripts/` | Planning check, README check and commit-message check |
+| `scripts/` | Planning check, README check, commit-message check and merge-conflict-marker check |
 | `tests/` | Tests for those scripts |
 | `.github/` | Code owners, pull request template and workflows |
 
@@ -66,7 +66,7 @@ KOS-STUDIO-001 is COMPLETE in this repository (plan and architecture direction a
 
 ## Toolchain and Development Workflow
 
-There is no build or runtime yet. The only tooling is the planning, README and commit-message checks run by `make check`.
+There is no build or runtime yet. The only tooling is the planning, README, commit-message and merge-conflict-marker checks; `make check` runs the planning and README checks and the checkers' unit tests, and the `commit-message-check` workflow also runs `scripts/security/check_conflict_markers.py` over the files a pull request changes.
 
 ## Build, Test, Regression and Validation
 
