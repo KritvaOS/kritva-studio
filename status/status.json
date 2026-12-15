@@ -12,7 +12,7 @@
       "task_id": "KOS-STUDIO-001",
       "execution": "COMPLETE",
       "git_sync": "SYNCED",
-      "readiness": "IMPLEMENTABLE",
+      "readiness": "PLANNABLE",
       "evidence": [
         {
           "type": "software",
