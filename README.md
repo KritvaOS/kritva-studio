@@ -28,7 +28,7 @@ This repository currently holds planning records only. A proposal here is not an
 
 Studio sits at the developer end of the platform. It is expected to use the Kritva SDK and the approved Sense, Motion, Mind and Skill contracts, and to reach the Control Plane and simulation only through approved interfaces. These relationships are the approved direction of [KOS-STUDIO-001](planning/tasks/KOS-STUDIO-001/TASK.md) (kritva-program D-171); they are not integrations that exist.
 
-Placement history: kritva-program D-144 placed Studio inside `kritvaos-community`; D-166 (2026-11-29) superseded that for Studio and registered this repository.
+Placement history: kritva-program D-144 placed Studio inside `kritvaos-community`; D-166 (2026-11-29) superseded that for Studio and registered this repository. The owner confirmed the split on 2026-12-22: Studio implementation belongs in this repository and Studio planning and acceptance in kritva-program (see Ownership and Escalation).
 
 ## Documents to Read First
 
@@ -89,6 +89,15 @@ No release exists and none is planned in this repository yet. Release rules will
 ## Ownership and Escalation
 
 The project owner decides scope, architecture and releases; AI advice is advisory only. Security issues go through the private route in [SECURITY.md](SECURITY.md).
+
+Where Studio work lives (owner decision of 2026-12-22: "Keep Studio implementation in `kritva-studio` and planning/acceptance in `kritva-program`."; audit finding KCI-X-08):
+
+| Concern | Repository | What it holds |
+|---|---|---|
+| Studio implementation | `kritva-studio` (this repository) | Studio code, tests and build, once the owner approves an implementation plan, and the Studio task definitions, specifications, evidence and status report that exist here today. Studio is implemented in no other repository |
+| Studio planning and acceptance | [kritva-program](https://github.com/KritvaOS/kritva-program) | The authoritative planning and acceptance records for Studio: decisions, the program baseline and plan register, approvals, task acceptance, credit and milestone closure. The task definitions, review evidence and status report kept here feed those records and do not replace them |
+
+This states where the work belongs. It does not approve or start implementation: Part B of KOS-STUDIO-002 and KOS-STUDIO-003 stays unapproved and not started, and no Studio code exists.
 
 ## Related Repositories and References
 
