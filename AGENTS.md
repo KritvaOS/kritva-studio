@@ -3,6 +3,7 @@
 ## Authority
 - The project owner decides architecture, scope, security posture and releases. AI agents provide advice and evidence only.
 - `kritva-program` owns central decisions, baseline, approvals, gate closures and V2 program status. A local proposal is not an approved program task or milestone.
+- Studio implementation belongs in this repository, `kritva-studio`; Studio planning and acceptance belong in `kritva-program` (owner decision, 2026-12-22; see README.md, Ownership and Escalation). This does not authorise implementation.
 
 ## Studio boundary
 Studio is intended to own workspace and project handling, capability discovery and developer workflows. It does not own or redefine Core, Sense, Motion, Mind, Skill or SDK contracts, Control Plane implementation or authorization, simulator implementation, hardware drivers or robot safety policy. If an upstream contract is missing or unclear, raise it with the owning repository; do not invent a Studio-only substitute.
