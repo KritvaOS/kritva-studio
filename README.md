@@ -54,7 +54,7 @@ The program records `V2-M1` (phase STUDIO, planning target 2026-12-31) in kritva
 
 ## Status Reporting and Program Integration
 
-This repository reports task facts in [status/status.json](status/status.json) (see [status/README.md](status/README.md)); today that is KOS-STUDIO-001, COMPLETE. kritva-program owns the baseline, approvals and generated progress views, and this repository never changes them. Studio counts in program status once kritva-program registers this report as a source (D-224).
+This repository reports task facts in [status/status.json](status/status.json) (see [status/README.md](status/README.md)); today that is KOS-STUDIO-001, COMPLETE. kritva-program owns the baseline, approvals and generated progress views, and this repository never changes them. Studio counts in program status once kritva-program registers this report as a source (D-224). The 45 validation scenarios of the Part A specifications (VS-01 to VS-20 and DS-01 to DS-25) are defined but not executed: 0 of 45 have run, no harness exists, and no validation is claimed; personas are not defined and are to be decided by the Owner (see [status/README.md](status/README.md), audit finding KCI-STUDIO-04).
 
 ## Dependencies and Interfaces
 
