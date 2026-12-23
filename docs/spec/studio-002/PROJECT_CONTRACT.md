@@ -121,7 +121,7 @@ version = "0.1.0"
 description = "Example project"
 
 [requires]
-sdk = ">=0.1,<0.2"
+sdk = ">=0.1.0rc1,<0.2"
 
 [[contract_requirements]]
 contract = "sense"
@@ -134,6 +134,8 @@ requirements = "requirements.txt"
 [target_profile]
 name = "bench-rig"
 ```
+
+Amendment (2026-12-23; audit finding KCI-X-17; Owner decision of 2026-12-22: "Prepare the SDK pre-release and Studio compatibility update; the Owner creates the tag after commit and tree verification."): the example `requires.sdk` range was `">=0.1,<0.2"`. Under PEP 440 that range admits no pre-release of 0.1.0 for two reasons: a pre-release sorts before its final release, so `0.1.0.dev0` (the SDK version at the time) and the proposed pre-release `0.1.0rc1` are both lower than `0.1` and fail `>=0.1`; and a range admits pre-releases only when one of its own bounds names one. The example now reads `">=0.1.0rc1,<0.2"`: it admits `0.1.0rc1`, later 0.1 pre-releases and the final 0.1.x releases, and keeps the upper bound `<0.2`. The lower bound is final only once the owner confirms the SDK pre-release tag name; until then it is the proposed value. The example stays illustrative: the range syntax (section 11) and how a pre-release SDK is treated once releases exist (COMPATIBILITY_AND_MIGRATION section 7) stay open. Nothing else in this accepted Part A specification changes.
 
 ## 11. Open items for Part B
 
