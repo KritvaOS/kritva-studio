@@ -20,6 +20,6 @@ Recorded on 2026-12-23 for audit finding KCI-STUDIO-04 (Owner decision of 2026-1
 
 The scenarios are specified, not executed. No harness exists to run them (follow-up STUDIO-FU-012 in [planning/FOLLOW_UPS.md](../planning/FOLLOW_UPS.md)), and there is no Studio code for them to run against: Part B of KOS-STUDIO-002 and KOS-STUDIO-003 is not approved and not started. No scenario has passed or failed, and nothing in this repository claims that any of them is validated. The Owner's acceptance of the Part A specifications (kritva-program D-188) covered the scenarios as written; it did not execute them.
 
-User personas are not defined in this repository. They are to be decided by the Owner; until then no scenario or requirement is tied to a persona.
+Studio's intended users (personas) are undecided, by the Owner's decision of 2026-12-29: they stay undecided until Part B of KOS-STUDIO-002 is approved (chat: "Agree with all seven", in answer to "5. **Studio's users:** record them as undecided until Studio Part B is approved."). Until then no scenario or requirement is tied to a persona, and choosing them is part of the Part B decision.
 
 `status.json` does not carry these counts: its schema (2.0) has no field for them, and KOS-STUDIO-002 and 003 are not in the program baseline, so they are not reported there.
