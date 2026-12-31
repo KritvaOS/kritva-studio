@@ -83,7 +83,7 @@ Say "Sense contract discovery and project validation", not "Studio supports Sens
 
 ## Dependencies and constraints
 
-Most upstream surfaces do not exist yet. The SDK has a preview tag (`v0.1.0rc1`) but no release and no published package, and keeps a pre-release marker; it requires Python 3.12 or later and has no runtime dependencies, and Studio must respect both. Only the Sense 0.1.0 contracts are approved; Motion, Mind and Skill are draft or proposed; the Control Plane API is a 0.x proposal; Sim is placed in the separate repository `kritva-sim` (kritva-program D-206, D-208) and has no approved artifact interface yet. The full table is in [planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md](planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md). The first release is therefore limited to what approved contracts allow, and anything else is an extension point.
+Most upstream surfaces do not exist yet. The SDK has a preview tag (`v0.1.0rc1`) but no release, no installable package has been verified, and it keeps a pre-release marker; it requires Python 3.12 or later and has no runtime dependencies, and Studio must respect both. Only the Sense 0.1.0 contracts are approved; Motion, Mind and Skill are draft or proposed; the Control Plane API is a 0.x proposal; Sim is placed in the separate repository `kritva-sim` (kritva-program D-206, D-208) and has no approved artifact interface yet. The full table is in [planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md](planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md). The first release is therefore limited to what approved contracts allow, and anything else is an extension point.
 
 ## Security and safety
 
