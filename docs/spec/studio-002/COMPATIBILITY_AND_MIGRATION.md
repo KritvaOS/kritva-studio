@@ -49,7 +49,7 @@ Studio MUST check the axes in the order above and MUST report every axis it coul
 | The SDK is a pre-release build that satisfies the range | COMPATIBLE_WITH_WARNING, stating that it is a pre-release |
 | `environment.python` is lower than the Python version the SDK requires | INCOMPATIBLE, because the manifest allows an interpreter the SDK does not support |
 
-The SDK has a preview tag, `v0.1.0rc1` (kritva-sdk commit `347dd5fd9705593fe6896b36f8ad0cf483fddc10`, version `0.1.0rc1`), and carries a pre-release marker. It has no GitHub Release and no published installable package, and a tag is neither. So until a compatible release exists this axis can be evaluated only against a pre-release build, and an implementation (Part B) is blocked by OD-04.
+The SDK has a preview tag, `v0.1.0rc1` (kritva-sdk commit `347dd5fd9705593fe6896b36f8ad0cf483fddc10`, version `0.1.0rc1`), and carries a pre-release marker. It has no GitHub Release, and no published installable package has been verified; a tag is neither. So until a compatible release exists this axis can be evaluated only against a pre-release build, and an implementation (Part B) is blocked by OD-04.
 
 Amendment (2026-12-31): the paragraph above said that the SDK had no release or tag. The Owner created the preview tag on 2026-12-24 under kritva-program D-241, so the statement about the tag is corrected; the statement about a release and the OD-04 block are unchanged. The evidence is in [PART_B_READINESS.md](../../../planning/tasks/KOS-STUDIO-002/PART_B_READINESS.md). Nothing else in this accepted Part A specification changes.
 

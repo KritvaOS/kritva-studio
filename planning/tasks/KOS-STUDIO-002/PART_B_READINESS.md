@@ -4,13 +4,13 @@
 
 ## 1. Result
 
-**Part B is not ready to start.** Two of its prerequisites are open: the Owner's approval, and a compatible released SDK (OD-04). The SDK's code at the preview tag has the interface that Part B needs. What is missing is an installable artifact that anyone can obtain and verify.
+**Part B is not ready to start.** Two of its prerequisites are open: the Owner's approval, and a compatible released SDK (OD-04). The SDK's code at the preview tag has the interface that Part B needs. What is missing is a verified installable artifact.
 
 | Prerequisite | Source | State on 2026-12-31 |
 |---|---|---|
 | KOS-STUDIO-001 approved | [TASK.md](TASK.md), dependencies | Met (D-171; accepted in D-219) |
 | Part A accepted | kritva-program D-188 | Met, with the AC-008 limitation (STUDIO-FU-001) |
-| Compatible released SDK | OD-04 ([OPEN_DECISIONS.md](../../OPEN_DECISIONS.md)); D-176 clause 2; D-188 clause 3 | **Not met.** A preview tag exists; no release and no published package (section 2) |
+| Compatible released SDK | OD-04 ([OPEN_DECISIONS.md](../../OPEN_DECISIONS.md)); D-176 clause 2; D-188 clause 3 | **Not met.** A preview tag exists; no GitHub Release was found, and no installable package has been verified (section 2) |
 | Open follow-ups each have a proposed disposition | [FOLLOW_UPS.md](../../FOLLOW_UPS.md) rule 6; D-188 clause 6 | Proposed in PART_B_PROPOSAL section 8; the Owner decides whether they are sufficient |
 | Owner approval of Part B | TASK.md, approval boundary | **Not given** |
 | Matching kritva-program record | [CONTRIBUTING.md](../../../CONTRIBUTING.md) item 5 | Not made; needed when the Owner approves |
@@ -18,13 +18,24 @@
 
 ## 2. The SDK: three separate facts
 
-A tag, a GitHub Release and a published package are different things, and one does not imply another.
+A tag, a GitHub Release and a published package are different things, and one does not imply another. "Not found" below means that a channel was checked and held nothing. "Not checked" means that nothing is known from this assessment. Neither is a claim that no package exists anywhere.
 
 | Fact | State | Evidence |
 |---|---|---|
 | Preview tag | **Exists** | `v0.1.0rc1`, annotated and unsigned, tag object `f31383d568e56f82be6ed52a9819c17885ce501d`, created 2026-12-24, pointing to commit `347dd5fd9705593fe6896b36f8ad0cf483fddc10` (tree `c851f55cd35532f10a100115a6807b59d60beff2`, the merge of kritva-sdk #49). The commit is an ancestor of kritva-sdk `main`. Its message says "a preview, not a stable release" and "this tag closes no task". Authorised as a one-off exception by kritva-program D-241 |
-| GitHub Release | **Does not exist** | The GitHub releases endpoint of `KritvaOS/kritva-sdk` returned an empty list, and the lookup of a release for the tag `v0.1.0rc1` returned 404 |
-| Published installable package | **Not found** | `https://pypi.org/pypi/kritva-sdk/json` and `https://pypi.org/simple/kritva-sdk/` both returned 404. The repository has no stored GitHub Actions artifact (count 0), and no workflow at the tagged commit uploads one. TestPyPI and GitHub Packages could not be reached from the session and were not checked |
+| GitHub Release | **Not found** | The GitHub releases endpoint of `KritvaOS/kritva-sdk` returned an empty list, and the lookup of a release for the tag `v0.1.0rc1` returned 404 |
+| Published installable package | **None verified** | Each channel is listed below |
+
+| Package channel | Checked on 2026-12-31 | Result |
+|---|---|---|
+| PyPI | Yes | Not found: `https://pypi.org/pypi/kritva-sdk/json` and `https://pypi.org/simple/kritva-sdk/` returned 404 |
+| GitHub Release assets | Yes | Not found: there is no release that could hold one |
+| GitHub Actions artifacts of kritva-sdk | Yes | Not found: the count is 0, and no workflow at the tagged commit uploads one |
+| TestPyPI | **No**: the host could not be reached | Unknown |
+| GitHub Packages | **No**: the endpoint was not available to the session | Unknown |
+| Any other index or file location | **No** | Unknown |
+
+The SDK's own build record of 2026-12-24 says "Nothing is published to PyPI or any other index". That is the SDK repository's statement on that date, and it was not verified for the unchecked channels. The Owner can settle it under PBD-02.
 
 Supporting facts:
 
@@ -78,12 +89,12 @@ The SDK describes these APIs as "in a preview, pre-1.0 form" and "not stable" (`
 
 | Location | Was | Now |
 |---|---|---|
-| `docs/spec/studio-002/COMPATIBILITY_AND_MIGRATION.md` section 3.3 | The SDK has no release or tag | A preview tag exists; no GitHub Release and no published package. The OD-04 block is unchanged, and the change is labelled as an amendment |
+| `docs/spec/studio-002/COMPATIBILITY_AND_MIGRATION.md` section 3.3 | The SDK has no release or tag | A preview tag exists; no GitHub Release was found and no installable package has been verified. The OD-04 block is unchanged, and the change is labelled as an amendment |
 | `docs/spec/studio-003/MATURITY_MODEL.md` section 9 (illustrative table) | No tag or release | A preview tag but no release |
-| `ARCHITECTURE.md`, options table and "Dependencies and constraints" | No release or tag | A preview tag but no release or published package |
-| `planning/FOLLOW_UPS.md`, STUDIO-FU-051 | No tag or release | A preview tag but no release or published package. The row stays OPEN |
+| `ARCHITECTURE.md`, options table and "Dependencies and constraints" | No release or tag | A preview tag but no release, and no verified package |
+| `planning/FOLLOW_UPS.md`, STUDIO-FU-051 | No tag or release | A preview tag but no release, and no verified package. The row stays OPEN |
 
-`ARCHITECTURE.md` is inside the credited scope of KOS-STUDIO-001 (kritva-program `v2/planning/task_scopes.json`). Under D-165 its credit is withheld after the merge until `status/status.json` is refreshed at the new `main` head. That edit is a commit of its own, so the Owner can leave it out.
+`ARCHITECTURE.md` is inside the credited scope of KOS-STUDIO-001 (kritva-program `v2/planning/task_scopes.json`). Under D-165 its credit is withheld after the merge until `status/status.json` is refreshed at the new `main` head. That edit is kept in commits of its own, so the Owner can leave it out.
 
 ### Found and left unchanged
 

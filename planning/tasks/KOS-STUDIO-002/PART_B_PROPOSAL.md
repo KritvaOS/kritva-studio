@@ -5,14 +5,14 @@
 | Read with | For |
 |---|---|
 | [PART_B_READINESS.md](PART_B_READINESS.md) | Evidence for the SDK, the dependencies and the documentation corrections |
-| [PART_B_ACCEPTANCE_CHECKLIST.md](PART_B_ACCEPTANCE_CHECKLIST.md) | The proposed criteria, PB-AC-01 to PB-AC-25, and the 20 scenarios |
+| [PART_B_ACCEPTANCE_CHECKLIST.md](PART_B_ACCEPTANCE_CHECKLIST.md) | The proposed criteria, PB-AC-01 to PB-AC-26, and the 20 scenarios |
 | [docs/spec/studio-002/](../../../docs/spec/studio-002/README.md) | The accepted Part A specification, which stays authoritative. Where this proposal and the specification differ, the specification is right |
 
 ## 1. Summary
 
 Part B would build a small Python package, `kritva-studio`, that lets a developer create, open, list, validate and migrate a project from plain files, inspect the project's Python environment, and see clear diagnostics. All behaviour is in a core library with a thin command line on top. The 20 accepted scenarios, VS-01 to VS-20, run automatically as the main proof.
 
-**It cannot start yet.** The Owner has not approved it, and there is no SDK artifact to install. The Owner is asked for 13 decisions (section 9). The first three decide whether and when work starts.
+**It cannot start yet.** The Owner has not approved it, and no installable SDK artifact has been verified. The Owner is asked for 14 decisions (section 9). The first three decide whether and when work starts.
 
 ## 2. What this proposal assumes
 
@@ -23,7 +23,7 @@ Part B would build a small Python package, `kritva-studio`, that lets a develope
 | SDK commit | `347dd5fd9705593fe6896b36f8ad0cf483fddc10`, tag `v0.1.0rc1` (kritva-program D-241) |
 | Range in the example manifest | `>=0.1.0rc1,<0.2` (Studio #31; illustrative) |
 | Contracts that this SDK supports | `sense`, `stream` and `frame_graph`, each 0.1.0 |
-| SDK artifact | **Unresolved.** No GitHub Release and no published package exist. The proposal assumes the wheel `kritva_sdk-0.1.0rc1-py3-none-any.whl` with the recorded SHA-256 `b78e50d52c4752ee1b34b34514f81eeafeb8d8d65c89bf16bf9d4fb8a87287db`, once it can be obtained from an approved channel (PBD-02) |
+| SDK artifact | **Unresolved.** No GitHub Release was found, and no installable package has been verified in any channel (PART_B_READINESS section 2 lists what was and was not checked). The proposal assumes the wheel `kritva_sdk-0.1.0rc1-py3-none-any.whl` with the recorded SHA-256 `b78e50d52c4752ee1b34b34514f81eeafeb8d8d65c89bf16bf9d4fb8a87287db`, once it can be obtained from an approved channel (PBD-02) |
 | Platform | Ubuntu Linux (OD-14), Python 3.12 or later (OD-03, STUDIO-NFR-11) |
 
 If the Owner chooses another SDK version or commit, sections 4.5 and 6 and the readiness assessment are checked again before work starts.
@@ -74,7 +74,7 @@ Names of modules, files and commands are proposals. A choice that needs the Owne
 
 - A workspace is any directory, and Studio stores nothing about it. Creating one means making the directory, and `create` does that if it does not exist. Managing one means listing its projects and warning about duplicates.
 - `list` reads each direct child that holds `studio.toml`, sorts by directory name, and does not follow a symbolic link that leaves the workspace.
-- `create` accepts an absent or empty directory. It writes `.studio/` first and `studio.toml` last, so an interrupted create is never listed as a healthy project.
+- `create` accepts an absent or empty directory. It builds the whole project in a staging directory and then moves it into place in one step, so a partial project never appears at the target. Section 4.3 gives the steps and the recovery path.
 - The skeleton manifest has the format version, name and version. It leaves `requires.sdk` and `environment.python` as commented lines, because LIFECYCLE section 4 says that a new project is NEW and because Studio should not choose them for the developer.
 - `open` computes the state from the manifest, `state.json`, the installed SDK and the journal. It writes nothing.
 
@@ -82,13 +82,39 @@ Names of modules, files and commands are proposals. A choice that needs the Owne
 
 | Topic | Proposal | Follow-up |
 |---|---|---|
-| Atomic write | Write a temporary file in the same directory, flush it to disk, then rename it over the target | — |
+| Atomic write | Write a temporary file on the same file system, flush it to disk, then rename it over the target. A reader sees the old or the new content, never a partial file | — |
 | Journal | `.studio/journal.json` is written before the first change and removed after the last one is verified. It holds the operation, the files, and the SHA-256 of each old and new content | FU-019 |
-| Recovery | A separate, explicit operation. It finishes the operation if every new file is verified, returns to the old content if nothing was replaced, and otherwise refuses and reports what it found. It never deletes developer content | FU-019 |
+| Old and new content | Before anything is replaced, the new content is staged in `.studio/pending/` and the old content is copied to `.studio/previous/`. For a migration, the backup is the old copy. Both directories are emptied only after the result is verified | FU-019 |
 | One writer | An operating-system file lock (`flock`) on `.studio/lock`. The system releases it if the process dies. Network file systems are not supported in the first release, and the documentation says so | FU-020 |
 | Manifest writer | None. `create` writes fixed text. `edit` takes the full new manifest text from the developer and checks it before it replaces the file, so comments are kept exactly as written | FU-024 |
 
-`.studio/lock` and `.studio/backups/` are additions to the illustrative layout in PROJECT_CONTRACT section 3. The lock is disposable. A backup is kept until the developer removes it.
+**Recovery** is a separate, explicit operation (FU-019). LIFECYCLE section 6 requires that the previous valid content stays recoverable until the operation is complete and verified. It does not require that the old content is still in place. Open only detects and reports; it changes nothing. After an interruption the project is in one of these conditions:
+
+| Condition found | What recover does | Result |
+|---|---|---|
+| No file was replaced | Removes the journal and the staged copies | Complete old content |
+| Every file has its verified new content | Finishes: removes the journal and the copies | Complete new content |
+| Some files are old and some new, and every staged file is verified | Replaces the rest from the staged files | Complete new content |
+| Some files are old and some new, and a staged file is missing or damaged | Refuses, and reports where the old copies are. It puts the old content back only if the developer confirms it, because that can discard an edit | Unchanged until the developer confirms |
+| A file matches neither the old nor the new content | Refuses and reports it | Unchanged |
+
+Until recovery is finished, every other write is refused with `STUDIO-LIFECYCLE-RECOVERY-NEEDED`.
+
+**Interrupted create.** A project is recognised only by `studio.toml`, so a half-made project could not be found by open or list. Create therefore works beside the target:
+
+1. It makes the directory `.studio-create-<target name>` next to the target, locks it, and writes a journal in it. If the directory already exists, create is refused: with `STUDIO-LIFECYCLE-LOCKED` if another process holds it, and otherwise with `STUDIO-LIFECYCLE-RECOVERY-NEEDED`.
+2. It builds the project in a `project` subdirectory, so the staging directory has no `studio.toml` of its own and is never listed as a project.
+3. It verifies every file, renames `project` to the target, and removes the staging directory.
+
+An interrupted create is found in three places: opening the target, listing the workspace, and repeating the create. Each reports `STUDIO-LIFECYCLE-RECOVERY-NEEDED` with the path of the staging directory and changes nothing. The listing shows this as a diagnostic and not as a project, so VS-02 is unaffected. Recover then does one of three things:
+
+| Condition found | What recover does |
+|---|---|
+| The staged project is complete and verified, and the target is absent or empty | Finishes the create |
+| The target already holds the verified project, or the staging directory holds only files that Studio wrote and nobody changed, or it is empty or holds only an unfinished journal | Removes the staging directory; unless the target already holds the project, the create is abandoned |
+| Anything else, for example a file that Studio did not write | Refuses, deletes nothing, and names the directory for the developer to look at |
+
+`.studio/lock`, `.studio/pending/`, `.studio/previous/` and `.studio/backups/` are additions to the illustrative layout in PROJECT_CONTRACT section 3. The lock is disposable. The pending and previous copies are needed while an operation is in progress. A migration backup is kept until the developer removes it.
 
 ### 4.4 Manifest checks
 
@@ -111,7 +137,9 @@ Studio uses only public names of the SDK, listed with file and line in PART_B_RE
 | Path in a diagnostic | `<file>#<SDK path>`, with the SDK path unchanged, for example `sample.json#timestamp.value` | FU-009 |
 | Order | By path, then code, then message. Two violations with the same path and code are both kept | — |
 
-`expected` and `found` for a pinned contract: Studio itself holds the pinned version and the supported versions, so it fills both fields from those values, as DIAGNOSTICS_AND_VALIDATION section 2 allows and DS-10 expects. Section 5 of that document also says that Studio "adds only `next_step`" to an SDK violation, so PBD-07 asks the Owner to confirm this reading. For a payload Studio holds neither value, so both are null.
+**`expected` and `found` on an SDK violation.** Part B follows the accepted mapping rule in DIAGNOSTICS_AND_VALIDATION section 5: Studio "adds only `next_step`". Both fields are therefore null on every diagnostic with `source` `sdk`, for a pinned contract as well as a payload. Studio still helps the developer: `next_step` is Studio's own text, and for a pinned contract it names the pinned version and the versions that the SDK supports, both of which Studio holds itself.
+
+The accepted documents do not fully agree here. Section 2 of the same document, and the accepted wording of STUDIO-FU-001, say that Studio fills the two fields when it has the values itself, and DS-10 of KOS-STUDIO-003 expects them for an unsupported pinned version. Filling them would change section 5, so it needs an explicit amendment by the Owner (PBD-14). Nothing in Part B depends on that amendment.
 
 If a later SDK supports a contract that this Studio has no payload parser for, a pin still works, and payload validation is reported as unavailable.
 
@@ -159,26 +187,32 @@ If a later SDK supports a contract that this Studio has no payload parser for, a
 
 ## 5. Implementation sequence
 
-Each increment is its own pull request with its tests. Nothing starts before B0 is complete, unless the Owner chooses the staged option in PBD-03. "SDK" shows whether the increment needs the SDK artifact.
+Each increment is its own pull request with its tests. Two gates are kept apart, because they block different work:
 
-| Increment | Builds | Depends on | SDK | Done when |
-|---|---|---|---|---|
-| B0 Gate | Owner decisions, kritva-program record, SDK artifact verified | — | Yes | PB-AC-01, 02 |
-| B1 Foundation | Package, core and CLI skeleton, CI job, dependency review and lock file | B0 | No | PB-AC-03, 04, 21 |
-| B2 Manifest and diagnostics | Record, codes, reading, structure checks, schema file, format and Studio axes | B1 | No | PB-AC-05, 06; VS-03, 05 |
-| B3 Projects | Create, open, list, edit, archive, restore, recover, lock, journal, state | B2 | No | PB-AC-07, 09, 10; VS-02, 04, 16, 20 |
-| B4 SDK validation | SDK adapter, SDK and contract axes, payloads, fingerprint | B3 | Yes | PB-AC-11 to 15; VS-01, 07 to 10, 15, 18 |
-| B5 Migration | Migration mechanism, refusals, the archived and recovery cases that need it | B4 | Yes | PB-AC-08, 16, 17; VS-06, 11 to 13, 17 |
-| B6 Environment inspection | Declaration checks, inspection, requirement warnings | B4 | Yes | PB-AC-18, 20; VS-14 |
-| B7 Environment create and remove | Only if PBD-09 approves | B6 | Yes | PB-AC-19 |
-| B8 Evidence | All 20 scenarios in one run on the evidence commit, documentation, follow-up updates, evidence file | B5, B6, and B7 if approved | Yes | PB-AC-22 to 24; VS-19 |
+| Gate | Complete when | Blocks |
+|---|---|---|
+| G1 Approval | The Owner has approved Part B and kritva-program records it (PB-AC-01) | Every increment |
+| G2 SDK artifact | The approved SDK wheel has been obtained and its hash verified (PB-AC-02) | B4 and everything after it, for technical reasons. B1 to B3 too, if the Owner keeps the OD-04 block on all of Part B, which is the recommendation (PBD-03) |
+
+The "Depends on" column shows the technical dependencies.
+
+| Increment | Builds | Depends on | Done when |
+|---|---|---|---|
+| B1 Foundation | Package, core and CLI skeleton, CI job, dependency review and lock file | G1 | PB-AC-03, 04, 21 |
+| B2 Manifest and diagnostics | Record, codes, reading, structure checks, schema file, format and Studio axes | B1 | PB-AC-05, 06; VS-03, 05 |
+| B3 Projects | Create, open, list, edit, archive, restore, recover, lock, journal, state | B2 | PB-AC-07, 09, 10, 26; VS-02, 04, 16, 20 |
+| B4 SDK validation | SDK adapter, SDK and contract axes, payloads, fingerprint | B3, G2 | PB-AC-11 to 15; VS-01, 07 to 10, 15, 18 |
+| B5 Migration | Migration mechanism, refusals, the archived and recovery cases that need it | B4 | PB-AC-08, 16, 17; VS-06, 11 to 13, 17 |
+| B6 Environment inspection | Declaration checks, inspection, requirement warnings | B4 | PB-AC-18, 20; VS-14 |
+| B7 Environment create and remove | Only if PBD-09 approves | B6 | PB-AC-19 |
+| B8 Evidence | All 20 scenarios in one run on the evidence commit, documentation, follow-up updates, evidence file | B5, B6, and B7 if approved | PB-AC-22 to 24; VS-19 |
 
 B5 and B6 can run in parallel. After B8 the Owner decides on acceptance (PB-AC-25).
 
 ## 6. How it is tested
 
 - Unit tests per module, and one scenario test per VS identifier under `tests/scenarios/`, with the standard library's `unittest`, as this repository already uses.
-- CI runs on Ubuntu with pinned Python 3.12 and 3.13 patch versions. It installs the SDK from the approved wheel after checking its SHA-256. After that step the tests need no network.
+- CI runs on Ubuntu with pinned Python 3.12 and 3.13 patch versions. From B4 on it installs the SDK from the approved wheel after checking its SHA-256. After that step the tests need no network.
 - The scenario run writes a results file: scenario, result, Studio commit, Python version, SDK version and wheel SHA-256. A check fails if any of the 20 is missing or skipped.
 - Results count only from a run on the exact commit. An unimplemented scenario is NOT_IMPLEMENTED and never PASS.
 
@@ -196,10 +230,10 @@ B5 and B6 can run in parallel. After B8 the Owner decides on acceptance (PB-AC-2
 | VS-10 | Pin `motion` | Yes |
 | VS-11 | Dry run, then a real migration, with the test-only format | No (synthetic format) |
 | VS-12 | Newer, too old, malformed, archived, needing recovery, locked; compare the tree after each | No (synthetic format for "too old") |
-| VS-13 | Kill the process at each write step of each multi-file operation, then open | No |
+| VS-13 | Kill the process at each write step of create, edit, archive, restore and migrate; open, and list for create; check that nothing changed; then recover and check for complete old or complete new content, or a refusal | No |
 | VS-14 | Environments built by the test: none, one with an incomplete marker, one with a different package version | No |
 | VS-15 | Change the manifest; then change the reported SDK version and contracts through a test double | Yes for the first pass; the change is simulated |
-| VS-16 | Open and list with a hook that fails on any network socket; compare the tree | Yes |
+| VS-16 | Open and list with a hook that fails on any network socket; compare the tree | No in B3; repeated with the SDK in B8 |
 | VS-17 | Archive; try validate, edit and migrate; restore from each earlier state | Yes |
 | VS-18 | Invalid payloads for all three contracts; compare each diagnostic with the SDK's own violation | Yes |
 | VS-19 | Check all diagnostics that the other scenarios produced, over two runs | Yes |
@@ -209,7 +243,7 @@ B5 and B6 can run in parallel. After B8 the Owner decides on acceptance (PB-AC-2
 
 | Risk | Effect | Mitigation |
 |---|---|---|
-| No SDK artifact appears | B0 never completes and M2 (2027-02-15) slips | PBD-02 first; the remaining work is in kritva-sdk: a CI-built wheel attached to a pre-release |
+| No SDK artifact appears | G2 never completes and M2 (2027-02-15) slips | PBD-02 first; the remaining work is in kritva-sdk: a CI-built wheel attached to a pre-release |
 | The SDK preview changes before 0.1.0 | Rework in the adapter | Exact pin; one adapter module; only public names; a new version needs a new review |
 | Someone registers `kritva-sdk` on PyPI | A developer installs a stranger's package | Pin by URL and SHA-256; no plain dependency on the name (PBD-04) |
 | The provisional CLI hardens into a promise | KOS-STUDIO-004 is constrained before it is designed | Label it provisional in help and documentation (PBD-08) |
@@ -276,22 +310,23 @@ Each recommendation is advice, not a decision. The identifiers (PBD-nn) are loca
 
 | ID | Decision | Recommendation | If the answer is no |
 |---|---|---|---|
-| PBD-01 | Approve the scope in section 3 and the criteria PB-AC-01 to PB-AC-25. Also confirm the order of the gates: TASK.md calls passing tests a prerequisite for Part B approval, but tests cannot exist before the work is approved | Approve, and read passing tests as a condition for accepting Part B, not for starting it | Nothing starts |
+| PBD-01 | Approve the scope in section 3 and the criteria PB-AC-01 to PB-AC-26. Also confirm the order of the gates: TASK.md calls passing tests a prerequisite for Part B approval, but tests cannot exist before the work is approved | Approve, and read passing tests as a condition for accepting Part B, not for starting it | Nothing starts |
 | PBD-02 | Which SDK artifact satisfies "a compatible released SDK" (OD-04) | A GitHub pre-release on the existing tag `v0.1.0rc1` with the CI-built wheel, as D-204 already describes, and a wheel hash equal to the build record. The tag alone is not enough. This also confirms `0.1.0rc1` as the lower bound of the example range | Part B stays blocked by OD-04 |
-| PBD-03 | When work may start | After both the approval and the artifact. The alternative is a staged start: B1 to B3 need no SDK and could begin on approval, but that needs the Owner's explicit exception to the OD-04 block | — |
+| PBD-03 | When work may start | After both G1 and G2, which keeps OD-04 as decided. The alternative is a staged start: B1 to B3 begin after G1, and B4 onward waits for G2. That needs the Owner's explicit exception to the OD-04 block, recorded in kritva-program | The staged start |
 | PBD-04 | How Studio names its SDK dependency | Pin the wheel by URL and SHA-256 in the lock file, and declare no plain dependency until the name `kritva-sdk` is secured on PyPI. Decide separately whether to reserve the name, and whether the pin belongs in the Community integration manifest (D-235) | A plain dependency exposes users to a look-alike package |
 | PBD-05 | Version ranges and pre-releases (FU-003, FU-006) | Python packaging specifiers through the `packaging` library, after its STUDIO-NFR-06 review. A pre-release is accepted only when the range names one, always with a warning. When 0.1.0 exists, Studio's own pin moves to it by a reviewed change | A hand-written parser, which is more code and more risk |
 | PBD-06 | Manifest format 1 (FU-010, FU-022, FU-023, FU-044) | Confirm the 11 field names and TOML as specified, publish a JSON Schema in this repository, no workspace manifest, no fixture field | B2 waits for the changed format |
-| PBD-07 | Diagnostic codes (FU-008, FU-044) | Confirm the 22 specified codes and add the ten in section 4.9. Also confirm that Studio fills `expected` and `found` for a pinned contract from its own values (section 4.5) | Those cases cannot be reported clearly; for a pinned contract both fields stay null |
+| PBD-07 | Diagnostic codes (FU-008, FU-044) | Confirm the 22 specified codes and add the ten in section 4.9 | Those cases cannot be reported clearly |
 | PBD-08 | A CLI in Part B although KOS-STUDIO-004 owns the CLI | Allow the provisional commands in section 4.1, with no compatibility promise | Part B delivers a Python library only, and TASK.md's "through the CLI" is not met |
 | PBD-09 | Environment create and remove (FU-013) | Include them as the separate increment B7, with `venv` and `pip` and without automatic dependencies. STUDIO-FR-11 names create | Declaration and inspection only; STUDIO-FR-11 stays partly delivered and is recorded so |
 | PBD-10 | Edit, archive, restore and recover | Include the smallest form, because VS-12, VS-13 and VS-17 cannot run without them | Those scenarios cannot pass as written |
 | PBD-11 | Evidence that uses test-only parts | Accept a test-only format for VS-06, VS-11 and part of VS-12, and a simulated SDK change for part of VS-15, each labelled synthetic | These scenarios stay NOT_RUN until a second format and a second SDK version exist |
 | PBD-12 | When a required capability counts as pinned | Until KOS-STUDIO-003 supplies the mapping, compare the capability name with the pinned contract names. A project that needs `sense` and pins only `stream` then gets a warning that does not block | Leave the check out until 003, and a specified diagnostic is missing until then |
 | PBD-13 | Studio's intended users. The Owner deferred this to the Part B decision ([status/README.md](../../../status/README.md)) | First, a developer who writes robot applications in Python on Ubuntu and works in a terminal. Second, a maintainer or CI job that validates projects | Users stay undecided, and no scenario is tied to one |
+| PBD-14 | Whether to amend the accepted specification so that Studio fills `expected` and `found` for a pinned contract (section 4.5). **This is an amendment to Part A, not a confirmation, and it is not applied here** | Not for Part B: keep the accepted rule. Decide it before KOS-STUDIO-003 Part B, because DS-10 expects the values. Text for that decision, for DIAGNOSTICS_AND_VALIDATION section 5: "For a pinned contract in the manifest, Studio also fills `expected` with the versions from `supported_contracts()` and `found` with the pinned version, both from values it holds. It never takes either from an SDK message, and both stay null for a payload violation." The Owner would approve it with a matching kritva-program record. The AC-008 limitation would stay for every violation where Studio holds no value | The amendment is made in its own pull request before B4, and PB-AC-14 follows the amended text |
 
 ## 10. What approval would and would not do
 
-- **It would** authorise the increments in section 5, in that order, once B0 is complete. It needs a reviewed kritva-program record. TASK.md, TASKS.md, AGENTS.md ("Planning only") and MILESTONE.md would then be updated in their own pull request.
+- **It would** authorise the increments in section 5, in dependency order, subject to the gates G1 and G2 and to PBD-03. It needs a reviewed kritva-program record. TASK.md, TASKS.md, AGENTS.md ("Planning only") and MILESTONE.md would then be updated in their own pull request.
 - **It would not** accept Part B, close a follow-up, approve KOS-STUDIO-003 Part B or KOS-STUDIO-004, publish anything, or add weight or credit.
 - A later change of scope or criteria goes back to the Owner with a matching kritva-program change.
