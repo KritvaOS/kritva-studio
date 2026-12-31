@@ -70,7 +70,7 @@ Studio is not a second runtime, orchestration engine, simulator, Control Plane o
 |---|---|---|---|
 | Front-end form | CLI; desktop application; web application; editor extension | Headless core with a CLI first; the rest deferred | Lowest cost to the first release, testable in CI, and keeps every later front-end possible. The owner decides (OD-02). |
 | Implementation language | Python; TypeScript; C++ | Python, to match the SDK | The SDK is Python-first and Studio reuses its typed models directly. The owner decides (OD-03). |
-| SDK relationship | Consume the SDK as the integration boundary; vendor schemas; re-implement | Consume the SDK; declare a supported SDK version range; test each Studio release against an exact SDK version or immutable commit | Avoids two sources of truth and contract drift. No SDK release or tag exists yet, so this is blocked until one does (OD-04). |
+| SDK relationship | Consume the SDK as the integration boundary; vendor schemas; re-implement | Consume the SDK; declare a supported SDK version range; test each Studio release against an exact SDK version or immutable commit | Avoids two sources of truth and contract drift. A preview tag exists (`v0.1.0rc1`, kritva-program D-241) but no SDK release, so this is blocked until one does (OD-04). |
 | Project file format | Plain files with a versioned schema; embedded database | Plain, versioned, diff-friendly files with an optional robot or target profile field, so a later assembly model needs no redesign | Works with version control and local use. A full robot assembly model is deferred. The schema is a KOS-STUDIO-002 deliverable (OD-05, OD-16). |
 
 ## Capability maturity
@@ -83,7 +83,7 @@ Say "Sense contract discovery and project validation", not "Studio supports Sens
 
 ## Dependencies and constraints
 
-Most upstream surfaces do not exist yet. The SDK has no release or tag and keeps a pre-release marker; it requires Python 3.12 or later and has no runtime dependencies, and Studio must respect both. Only the Sense 0.1.0 contracts are approved; Motion, Mind and Skill are draft or proposed; the Control Plane API is a 0.x proposal; Sim is placed in the separate repository `kritva-sim` (kritva-program D-206, D-208) and has no approved artifact interface yet. The full table is in [planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md](planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md). The first release is therefore limited to what approved contracts allow, and anything else is an extension point.
+Most upstream surfaces do not exist yet. The SDK has a preview tag (`v0.1.0rc1`) but no release and no published package, and keeps a pre-release marker; it requires Python 3.12 or later and has no runtime dependencies, and Studio must respect both. Only the Sense 0.1.0 contracts are approved; Motion, Mind and Skill are draft or proposed; the Control Plane API is a 0.x proposal; Sim is placed in the separate repository `kritva-sim` (kritva-program D-206, D-208) and has no approved artifact interface yet. The full table is in [planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md](planning/dependencies/CONTRACT_DEPENDENCY_REGISTER.md). The first release is therefore limited to what approved contracts allow, and anything else is an extension point.
 
 ## Security and safety
 
