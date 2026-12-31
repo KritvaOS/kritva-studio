@@ -82,7 +82,7 @@ This table shows how the model reads for the contracts known today. It is illust
 
 | Contract | Layer 1 (as the existing registers record it) | Layer 2 | Layers 3 to 5 |
 |---|---|---|---|
-| Sense, stream and frame graph 0.1.0 | APPROVED | Evidence from the SDK's `supported_contracts()` for a pre-release SDK that has no tag or release | No evidence recorded |
+| Sense, stream and frame graph 0.1.0 | APPROVED | Evidence from the SDK's `supported_contracts()` for a pre-release SDK that has a preview tag (`v0.1.0rc1`) but no release | No evidence recorded |
 | Motion 0.1.0 | DRAFT (0.1.0-draft) | No evidence recorded | No evidence recorded |
 | Mind 0.1.0 | PROPOSED (0.1.0-draft) | No evidence recorded | No evidence recorded |
 | Skill | PROPOSED, no schema | No evidence recorded | No evidence recorded |
